@@ -1,6 +1,6 @@
 import './step.css';
 import '~/components/css/master.css';
-//import { MsgState } from './msg-state';
+//import { MsgState } from '~/pages/entry';
 import { useState, useEffect, useImperativeHandle } from 'react'
 import { actions, } from '~/store/cv-reducer'
 import { useDispatch, useSelector } from 'react-redux';
@@ -137,6 +137,7 @@ const Step2 = (props) => {
 
     const dispatch = useDispatch<AppDispatch>();
     //const [eduId,setEduId] = useState(1)
+    const [step2State,setStep2State] = useState(MsgState.Idle);
     const [qualification, setQualification] = useState('')
     const [major, setMajor] = useState('')
     const [institution, setInstitution] = useState('')
@@ -146,11 +147,8 @@ const Step2 = (props) => {
     const initEducation = { qualification: '', major: '', institution: '', startYear: '', endYear: '' }
     const [education, setEducation] = useState(initEducation)
 
-    //const [index, setIndex] = useState(0)
-
     const [buttonLabel, setButtonLabel] = useState('Add Qualification')
     const [moreEducation, setMoreEducation] = useState(1)
-    const [errMsg, setErrMsg] = useState('');
 
     const [qualStatus, setQualStatus] = useState<MsgState>(MsgState.Idle);
     const [majorStatus, setMajorStatus] = useState<MsgState>(MsgState.Idle);
@@ -164,15 +162,14 @@ const Step2 = (props) => {
     const [startYearMsg, setStartYearMsg] = useState('');
     const [endYearMsg, setEndYearMsg] = useState('');
 
-    const [fieldMsg, setFieldMsg] = useState<FieldMsg[]>([])
     const [qualPlaceHolder, setQualPlaceHolder] = useState('Your certificate/diploma/degree')
     const [majorPlaceHolder, setMajorPlaceHolder] = useState("Your major");
     const [institutionPlaceHolder, setInstitutionPlaceHolder] = useState("Your universisity/ollege/school Name")
     const [startYearPlaceHolder,setStarYearPlaceHolder] = useState("Your education start year");
     const [endYearPlaceHolder,setEndYearPlaceHolder] = useState("Your education end year");
     useEffect(() => {
-        console.log(education)
-    }, [education])
+        setStep2State(MsgState.Idle)
+    }, [])
     if (props.currentPage !== 2) {
         return null;
     }
@@ -180,12 +177,11 @@ const Step2 = (props) => {
         triggerEducationErrFunction: onStep2EducationErrMessage,
 
     }))
-    const onStep2EducationErrMessage = (v) => {
-        if (v) {
-            setErrMsg("Education is required")
-
+    const onStep2EducationErrMessage = (isError) => {
+        if (isError) {
+            setStep2State(MsgState.Invalid)
         } else {
-            setErrMsg("")
+            setStep2State(MsgState.Idle)
         }
 
     }
@@ -196,36 +192,9 @@ const Step2 = (props) => {
             [name]: value
         }))
     }
-    /*
-    const handleChange = (e) => {
-        setErrMsg("")
-        const { name, value } = e.target;
-        setEducation(edu => ({
-            ...edu,
-            [name]: value
-        }))
-        let { msg, status } = validateEducationForm(name, value)
-        if (name === 'qualification') {
-            setQualMsg(msg)
-            setQualStatus(status ? MsgState.Valid : MsgState.Invalid)
-        } else if (name === "institution") {
-            setInstitutionMsg(msg)
-            setInstitutionStatus(status ? MsgState.Valid : MsgState.Invalid)
-        } else if (name === "major") {
-            setMajorMsg(msg)
-            setMajorStatus(status ? MsgState.Valid : MsgState.Invalid)
-        }else if(name==="startYear"){
-            setStartYearMsg(msg)
-            setStartYearStatus(status ? MsgState.Valid : MsgState.Invalid)
-        }else if(name === 'endYear'){
-            setEndYearMsg(msg)
-            setEndYearStatus(status ? MsgState.Valid : MsgState.Invalid)
-        }
 
-    }
-        */
     const handleBlur = (e) => {
-        setErrMsg("")
+        //setErrMsg("")
         const { name, value } = e.target;
         setEducation(edu => ({
             ...edu,
@@ -278,16 +247,9 @@ const Step2 = (props) => {
                setInstitutionStatus(MsgState.Idle)
                setStartYearStatus(MsgState.Idle)
                setEndYearStatus(MsgState.Idle)
+               setStep2State(MsgState.Idle)
            }
-      
-           //setEducation(educationData)))
-           //setEducation(initEducation)
-        }else{
-            console.log("INvalid")
         }
-
-        //, major: {major}, institution: {institution}, startYear: {startYear},endYear:{endYear}}
-       
     }
     const resetEducation = (e) => {
         e.preventDefault();
@@ -311,14 +273,18 @@ const Step2 = (props) => {
         <div className='step-container'>
             <div className='header-row-wrapper'>
                 <div className="step-header-left">Education:</div>
-                <div className="error-msg">{errMsg}</div>
+                <div className="error-msg">
+                    {step2State === MsgState.Idle && <></>}
+                    {step2State === MsgState.Valid && <GreenMsg/>}
+                    {step2State === MsgState.Invalid && <RedMsg>{'Education Info are required'}</RedMsg>}
+                </div>
             </div>
             <div className="step-wrapper">
                 <div className="column1">
                     <div className="float-left">Qualification<span className="asterick">*</span></div>
                     <div className="float-right">
                         {qualStatus === MsgState.Idle && <></>}
-                        {qualStatus === MsgState.Valid && <GreenMsg />}
+                        {qualStatus === MsgState.Valid && <GreenMsg>{'\u2713'}</GreenMsg>}
                         {qualStatus === MsgState.Invalid && <RedMsg >{qualMsg}</RedMsg>}
                     </div>
                 </div>
@@ -326,7 +292,7 @@ const Step2 = (props) => {
                     <div className="float-left">Major<span className="asterick">*</span></div>
                     <div className="float-right">
                         {majorStatus === MsgState.Idle && <></>}
-                        {majorStatus === MsgState.Valid && <GreenMsg />}
+                        {majorStatus === MsgState.Valid && <GreenMsg>{'\u2713'}</GreenMsg>}
                         {majorStatus === MsgState.Invalid && <RedMsg>{majorMsg}</RedMsg>}
                     </div>
                 </div>
@@ -344,7 +310,7 @@ const Step2 = (props) => {
                     <label>&nbsp;</label>
                     <label className="error-msg">
                         {institutionStatus === MsgState.Idle && <></>}
-                        {institutionStatus === MsgState.Valid && <GreenMsg />}
+                        {institutionStatus === MsgState.Valid && <GreenMsg>{'\u2713'}</GreenMsg>}
                         {institutionStatus === MsgState.Invalid && <RedMsg>{institutionMsg}</RedMsg>}
                     </label>
                 </div>
@@ -358,7 +324,7 @@ const Step2 = (props) => {
                     <label className="lbl-title">Start Year<span className="asterick">*</span></label>
                     <label className="error-msg">
                         {startYearStatus === MsgState.Idle && <></>}
-                        {startYearStatus === MsgState.Valid && <GreenMsg />}
+                        {startYearStatus === MsgState.Valid && <GreenMsg>{'\u2713'}</GreenMsg>}
                         {startYearStatus === MsgState.Invalid && <RedMsg>{startYearMsg}</RedMsg>}
                     </label>
                 </div>
@@ -366,7 +332,7 @@ const Step2 = (props) => {
                     <label className="lbl-title">End Year<span className="asterick">*</span></label>
                     <label className="error-msg">
                         {endYearStatus === MsgState.Idle && <></>}
-                        {endYearStatus === MsgState.Valid && <GreenMsg />}
+                        {endYearStatus === MsgState.Valid && <GreenMsg>{'\u2713'}</GreenMsg>}
                         {endYearStatus === MsgState.Invalid && <RedMsg>{endYearMsg}</RedMsg>}
                     </label>
                 </div>
