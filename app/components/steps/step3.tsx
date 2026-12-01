@@ -1,44 +1,92 @@
 //import './step.css';
 //import './step-form.css';
 import '~/components/css/master.css';
-
-import { actions,selectSkills} from '~/store/cv-reducer'
+import { actions,selectPersonSorted,selectTechnicSorted,selectProgramSorted,selectDbSorted} from '~/store/cv-reducer'
 import { useDispatch} from 'react-redux';
 import { AppDispatch } from '~/store/index';
 import { useAppSelector } from '~/store/hooks';
-import TrashBin from '~/components/trash-bin';
-import Skills from '~/components/skills'
+//import TrashBin from '~/components/trash-bin';
+//import Skills from '~/components/skills'
 import { useState, useRef,useEffect, useImperativeHandle} from "react";
 import personSkillsData from '~/components/json/personal-skills.json';
 import technicalSkillsData from '~/components/json/technical-skills.json';
 import programmingSkillsData from '~/components/json/programming-skills.json';
 import databaseSkillsData from '~/components/json/database-skills.json';
+import {MsgState} from './msg-state'
+import { GreenMsg,RedMsg } from '../message';
+//import { ISkill} from '~/store/init-skills';
 const Step3 = (props) => {
-   
+    const sortedPersonSkills = useAppSelector(selectPersonSorted)
+    const sortedTechnicSkills = useAppSelector(selectTechnicSorted)
+    const sortedProgramSkills = useAppSelector(selectProgramSorted)
+    const sortedDbSkills = useAppSelector(selectDbSorted)
+
     const personInputRef = useRef(null);
     const technicalInputRef = useRef(null);
-    const proInputRef = useRef(null);
-    const dbInputRef = useRef(null);
+    const programInputRef = useRef(null)
+    const dbInputRef = useRef(null)
+    //const proInputRef = useRef(null);
+    //const dbInputRef = useRef(null);
     const checkBoxPersonalRef = useRef<HTMLInputElement[]>([])
     const checkBoxTechnicalRef = useRef<HTMLInputElement[]>([])
     const checkBoxProgrammingRef = useRef<HTMLInputElement[]>([])
     const checkBoxDBRef = useRef<HTMLInputElement[]>([])
-    const [personData, setPersonData] = useState(personSkillsData);
+
+    //const [personData, setPersonData] = useState<ISkill[]>(personalSkills);
+    //const [personDataLength,setPersonDataLength] = useState(personalSkills.length)
     const [technicalData,setTechnicalData] = useState(technicalSkillsData);
     const [programmingData,setProgrammingData] = useState(programmingSkillsData);
     const [databaseData,setDatabaseData] = useState(databaseSkillsData);
-    const [databaseOtherOpen,setDatabaseOtherOpen] = useState(false)
-    const [programmingOtherOpen,setProgrammingOtherOpen] = useState(false)
-    const [technicalOtherOpen,setTechnicalOtherOpen] = useState(false)
-    const [personOtherOpen,setPersonOtherOpen] = useState(false)
+    
+    
     const [technicalOpen,setTechnicalOpen]= useState(false)
 
+    const [personOtherOpen,setPersonOtherOpen] = useState(false)
+    const [technicalOtherOpen,setTechnicalOtherOpen] = useState(false)
+    const [programOtherOpen,setProgramOtherOpen] = useState(false)
+    const [databaseOtherOpen,setDatabaseOtherOpen] = useState(false)
+
+    //const [sortedPersonSkills,setSortedPersonSkills] = useState([])
+
     const dispatch = useDispatch<AppDispatch>();
-    const skills = useAppSelector(selectSkills)
+    //const skills = useAppSelector(selectSkills)
     //const colors = useAppSelector(getColors);
     const [index,setIndex] = useState(0)
     const [data,setData] = useState([{}])
     const skillsRef = useRef(null);
+    const [personalSkillsState, setPersonalSkillsState] = useState<MsgState>(MsgState.Idle);
+    //const [updateStatus,setUpdateStatus] = useState<any>("")
+    const [firstTime,setFirstTime] = useState(true)
+    //const [counter,setCounter] = useState(0)
+    useEffect(() =>{
+       //console.log(selectSortedPersonSkills)
+    })
+    useEffect(()=>{
+        console.log(sortedPersonSkills)
+        setPersonalSkillsState(MsgState.Idle)
+    },[])
+
+    //const sortedSkillsByName = () =>{
+    //    let sort_s = personSkills.sort((a, b) => a.name.localeCompare(b.name));
+        
+    //    setSortedPersonSkills([...sort_s])
+    //}
+    /*
+    useEffect(()=>{
+            if(personalSkills.length===0){
+                if(firstTime){
+                    setPersonalSkillsState(MsgState.Idle)
+                    
+                }else{
+                    setPersonalSkillsState(MsgState.Invalid)
+                }
+            }else{
+                 setPersonalSkillsState(MsgState.Valid)
+            }
+            setFirstTime(false)
+        //
+   },[personalSkills])
+    */
     if (props.currentPage !== 3) {
         return null;
     }
@@ -47,7 +95,7 @@ const Step3 = (props) => {
                 
     }))
     const onStep3SkillErrMessage =(v)=>{
-            console.log("Step3Err")
+            setPersonalSkillsState(MsgState.Invalid)
     }
    
     const handleBlur = (e) =>{
@@ -55,54 +103,137 @@ const Step3 = (props) => {
         const { name, value } = e.target;
         dispatch(actions.addSkills(value))
     }
-    const onClick = (e) =>{
-        e.preventDefault();
-        skillsRef.current.value='';
-        console.log('skills')
-        console.log(skills)
-        alert('d')
-    }
-    const trashOnClick = (ind,e) =>{
-        e.preventDefault();
-         dispatch(actions.removeSkills({'index': ind}))
-    }
-
-    const handlePersonChange = (e) =>{
-        const {name,value} = e.target; 
+    
+    const personSkillsChange = (e) =>{
+        const {id,value} = e.target; 
         if(e.target.name ==="Other Personal Skill"){
             setPersonOtherOpen(!personOtherOpen)
         }else{
-            setPersonData((pd) => pd.map(itm =>
-                itm.name === name ? { ...itm, checked: !itm.checked } : itm
-            ))
-            dispatch(actions.addSkills({group:'personal',skill:value}))
+            let isPsChecked = false;
+            if(e.target.checked){
+                //dispatch(actions.updatePersonSkills({id:id,checked:true}))
+                isPsChecked = true;
+                setPersonalSkillsState(MsgState.Valid)
+            }else{
+                //const rm:any = dispatch(actions.updatePersonSkills({id:id,checked:false}));
+                isPsChecked = true;
+            }
+            dispatch(actions.updatePersonSkills({id:id,checked:isPsChecked}))
         }
-
     } 
+    const technicalSkillsChange = (e) =>{
+        const {id,name,value} = e.target; 
+        if(e.target.name ==="Other Technical Skill"){
+            setTechnicalOtherOpen(!technicalOtherOpen)
+        }else{
+            dispatch(actions.updateTechnicSkills({id:id,checked:e.target.checked}))
+        }
+    } 
+    const programSkillsChange = (e) =>{
+        
+        const {id,name,value} = e.target; 
+        if(id ==="Other Programming Skill"){
+            setProgramOtherOpen(!programOtherOpen)
+        }else{
+            dispatch(actions.updateProgramSkills({id:id,checked:e.target.checked}))
+        }
+    } 
+    const databaseSkillsChange = (e) =>{
+       // alert("E")
+       // alert(e.target.id)
+        //const {id,name,value} = e.target; 
+        if(e.target.id==="Other Database Skill"){
+            alert("E")
+            setDatabaseOtherOpen(!databaseOtherOpen)
+        }else{
+            dispatch(actions.updateDbSkills({id:e.target.id,checked:e.target.checked}))
+        }
+    } 
+    const addOtherPersonSkills =  () =>{
+        const otherInput = personInputRef.current.value
+        const new_id = 100 - sortedPersonSkills.length;
+        dispatch(actions.addOtherPersonSkill({id:new_id,name:otherInput,checked:true}))
+        setPersonOtherOpen(!personOtherOpen);
+        personInputRef.current.value='';
+    }
+    const addOtherTechnicalSkills =  () =>{
+        const otherInput = technicalInputRef.current.value
+        const new_id = 100 - sortedTechnicSkills.length;
+        dispatch(actions.addOtherTechnicSkill({id:new_id,name:otherInput,checked:true}))
+        setTechnicalOtherOpen(!technicalOtherOpen);
+        technicalInputRef.current.value='';
+    }
+    const addOtherProgramSkills =  () =>{
+        const otherInput = programInputRef.current.value
+        const new_id = 100 - sortedProgramSkills.length;
+        dispatch(actions.addOtherProgramSkill({id:new_id,name:otherInput,checked:true}))
+        setProgramOtherOpen(!programOtherOpen);
+        programInputRef.current.value='';
+    }
+
+    const addOtherDatabaseSkills =  () =>{
+        const otherInput = dbInputRef.current.value
+        const new_id = 100 - sortedDbSkills.length;
+        dispatch(actions.addOtherDbSkill({id:new_id,name:otherInput,checked:true}))
+        setDatabaseOtherOpen(!databaseOtherOpen);
+        dbInputRef.current.value='';
+    }
+
     const handleTechnicalChange = (e) =>{
         const {name,value} = e.target; 
-        if(e.target.name ==="Other Technical Skill"){
+        if(e.target.name ==="Other"){
             setTechnicalOtherOpen(!technicalOtherOpen)
         }else{
             setTechnicalData((pd) => pd.map(itm =>
                 itm.name === name ? { ...itm, checked: !itm.checked } : itm
             ))
-            dispatch(actions.addSkills({group:'technical',skill:value}))
+            if(e.target.checked){
+                dispatch(actions.addTechnicalSkills({skill:value}))
+                //setPersonalSkillsState(MsgState.Valid)
+               
+            }else{
+                const rm:any = dispatch(actions.removeTechnicalSkills({skill:value}));
+                //setUpdateStatus(rm)
+            }
         }
 
     } 
+    /*
     const handleProgrammingChange = (e) =>{
         const {name,value} = e.target;
         if(e.target.name ==="Other Programming Skill"){
-            setProgrammingOtherOpen(!programmingOtherOpen);
+            setdOtherOpen(!programmingOtherOpen);
         }else{
             setProgrammingData((pd) => pd.map(itm =>
                 itm.name === name ? { ...itm, checked: !itm.checked } : itm
             ))
-            dispatch(actions.addSkills({group:'programming',skill:value}))
+            if(e.target.checked){
+                dispatch(actions.addProgrammingSkills({name:name}))
+                //setPersonalSkillsState(MsgState.Valid)
+            }else{
+                const rm:any = dispatch(actions.removeProgrammingSkills({skill:value}));
+                //setUpdateStatus(rm)
+            }
         }
     }
-    
+
+    const handleDatabaseChange = (e) =>{
+        const {name,value} = e.target;
+        if(e.target.name ==="Other Programming Skill"){
+            setDatabseOtherOpen(!programmingOtherOpen);
+        }else{
+            setProgrammingData((pd) => pd.map(itm =>
+                itm.name === name ? { ...itm, checked: !itm.checked } : itm
+            ))
+             if(e.target.checked){
+                dispatch(actions.addDatabaseSkills({skill:value}))
+                //setPersonalSkillsState(MsgState.Valid)
+            }else{
+                const rm:any = dispatch(actions.removeDatabaseSkills({skill:value}));
+                //setUpdateStatus(rm)
+            }
+        }
+    }
     const handleDBChange = (e) =>{
         const {name,value} = e.target
         if(e.target.name ==="Other Database Skill"){
@@ -116,19 +247,9 @@ const Step3 = (props) => {
             dispatch(actions.addSkills({group:'database',skill:value}))
         }
     }
-
-    const addPersonSkill =  () =>{
-        const personInput = personInputRef.current.value
-        const new_id = 100 - personData.length;
-       
-        const temp = [...personData, { id: new_id,name: personInput, checked: true }];
-        const sortedAsc = [...temp].sort((a, b) => a.id - b.id);
-        setPersonData(sortedAsc);
-        setPersonOtherOpen(!personOtherOpen);
-        personInputRef.current.value='';
-        dispatch(actions.addSkills({group:'personal',skill:personInput}))
-
-    }
+    */
+    
+        
     const addTechnicalSkill =  () =>{
         const technicalInput = technicalInputRef.current.value
         const new_id = 100 - technicalData.length;
@@ -141,14 +262,14 @@ const Step3 = (props) => {
         dispatch(actions.addSkills({group:'technical',skill:technicalInput}))
     }
     const addProgrammingSkill = () =>{
-        const proInput = proInputRef.current.value
+        const proInput = programInputRef.current.value
         const new_id = 100 - programmingData.length;
        
         const temp = [...programmingData, { id: new_id,name: proInput, checked: true }];
         const sortedAsc = [...temp].sort((a, b) => a.id - b.id);
         setProgrammingData(sortedAsc);
-        setProgrammingOtherOpen(!programmingOtherOpen);
-        proInputRef.current.value='';
+        setProgramOtherOpen(!programOtherOpen);
+        programInputRef.current.value='';
         dispatch(actions.addSkills({group:'programming',skill:proInput}))
         //if
         //checkBoxProgrammingRef.current.checked=false;
@@ -178,7 +299,7 @@ const Step3 = (props) => {
         checkBoxTechnicalRef.current[100].checked = false;
     }
     const cancelProgrammingSkill = () =>{
-        setProgrammingOtherOpen(!programmingOtherOpen);
+        //setProgrammingOtherOpen(!programmingOtherOpen);
         checkBoxProgrammingRef.current[100].checked = false;
     }
     const cancelDBSkill = () =>{
@@ -189,104 +310,114 @@ const Step3 = (props) => {
         setTechnicalOpen(!technicalOpen)
     }
     return (
+        
         <div className='step-container'>
-            
-            <div className='sub-step-title'>Personal Skills</div>
-            <br/>
+            <div className="step-topic-wrapper">
+                <div className='step-topic'>Personal Skills<span className="asterick">*</span></div>
+                <div className="step-topic-error">
+                    {personalSkillsState === MsgState.Idle && <></>}
+                    {personalSkillsState === MsgState.Valid && <></>}
+                    {personalSkillsState === MsgState.Invalid && <RedMsg >{"Personal Skill is requried"}</RedMsg>}
+                </div>
+            </div>
+             <br/>
             <div className="check-box-container">
-                {personData.map((pe, index) => (
+                {sortedPersonSkills.map((pe, index) => (
                     <div className="checkbox-group">
-                        <input ref={(el)=>{if (el) checkBoxPersonalRef.current[pe.id] = el}} type="checkbox" value={pe.name} id={pe.name} name={pe.name} onChange={(e) => handlePersonChange(e)} defaultChecked={pe.checked} />
+                        <input id={pe.name} ref={(el)=>{if (el) checkBoxPersonalRef.current[pe.id] = el}} type="checkbox" checked={pe.checked}  name={pe.name} onChange={personSkillsChange} />
                         <label htmlFor={pe.name}>{pe.name}</label>
                     </div>
                 ))}
             </div>
             <div className={`skills-slide-container ${personOtherOpen ? "open" : ""}`}>
                 <div className="button-wrapper1">
-                    <label className="lbl-title" >Add Additional Other Personal Skill</label>
+                    <label className="lbl-title" >Add New Personal Skill</label>
                     <label className="error-msg">&nbsp;</label>
                 </div>
-                <input type='text' ref={personInputRef} className='input-field' placeholder='Please enter your skills or tools.' />
-                <div className="empty-row-1">&nbsp;</div>
-                <div className="row-wrapper">
-                    <button className="short-btn" onClick={addPersonSkill}>Add Skill</button>
-                    <button className="short-btn" onClick={cancelPersonSkill}>Cancel</button>
+             
+                <div className="row-wrapper-other">
+                    <input type='text' ref={personInputRef} className='input-field1' placeholder='Please enter your skills or tools.' />
+                    <button className="short-btn" onClick={addOtherPersonSkills}>Add Other Skill</button>
+                    <button className="short-btn" onClick={(e)=>setPersonOtherOpen(!personOtherOpen)}>Cancel</button>
                 </div>
             </div>
-           
-           
-            <div className='sub-step-title'>Technical Skills</div>
-            
-            <br/>
-            
-            <div className="check-box-container_1">
-                {technicalData.map((te, index) => (
+            {/* Technic skills */}
+            <div className="step-topic-wrapper">
+                <div className='step-topic'>Technical Skills</div>
+                <div className="step-topic-error">&nbsp;</div>
+            </div>
+             <br/>
+            <div className="check-box-container">
+                {sortedTechnicSkills.map((pe, index) => (
                     <div className="checkbox-group">
-                        <input ref={(el) =>{if (el) checkBoxTechnicalRef.current[te.id] = el}} type="checkbox" value={te.name} id={te.name} name={te.name} onChange={(e) => handleTechnicalChange(e)} defaultChecked={te.checked} />
-                        <label htmlFor={te.name}>{te.name}</label>
+                        <input id={pe.name} ref={(el)=>{if (el) checkBoxTechnicalRef.current[pe.id] = el}} type="checkbox" checked={pe.checked}  name={pe.name} onChange={technicalSkillsChange} />
+                        <label htmlFor={pe.name}>{pe.name}</label>
                     </div>
                 ))}
             </div>
             <div className={`skills-slide-container ${technicalOtherOpen ? "open" : ""}`}>
                 <div className="button-wrapper1">
-                    <label className="lbl-title" >Add Additional Other Technical Skill</label>
+                    <label className="lbl-title" >Add New Technical Skill</label>
                     <label className="error-msg">&nbsp;</label>
                 </div>
-                <input type='text' ref={technicalInputRef} className='input-field' placeholder='Please enter your skills or tools.' />
-                <div className="empty-row-1">&nbsp;</div>
-                <div className="row-wrapper">
-                    <button className="short-btn" onClick={addTechnicalSkill}>Add Skill</button>
-                    <button className="short-btn" onClick={cancelTechnicalSkill}>Cancel</button>
+                
+                <div className="row-wrapper-other">
+                    <input type='text' ref={technicalInputRef} className='input-field1' placeholder='Please enter your skills or tools.' />
+                    <button className="short-btn" onClick={addOtherTechnicalSkills}>Add Other Skill</button>
+                    <button className="short-btn" onClick={((e) =>setTechnicalOtherOpen(!technicalOtherOpen))}>Cancel</button>
                 </div>
             </div>
-            <br />
-            <div className='sub-step-title'>Programming Skills</div><br />
+            {/* End technic skill */}
+            <div className="step-topic-wrapper">
+                <div className='step-topic'>Programming Skills</div>
+            </div>
+             <br/>
             <div className="check-box-container">
-                {programmingData.map((p, index) => (
+                {sortedProgramSkills.map((pe, index) => (
                     <div className="checkbox-group">
-                            <input ref={(el)=>{ if (el) checkBoxProgrammingRef.current[p.id] = el}} type="checkbox" value={p.name} id={p.name} name={p.name}  onChange={ (e) => handleProgrammingChange(e)} defaultChecked={p.checked } />
-                            <label htmlFor={p.name}>{p.name}</label>
+                        <input id={pe.name} ref={(el)=>{if (el) checkBoxPersonalRef.current[pe.id] = el}} type="checkbox" checked={pe.checked}  name={pe.name} onChange={programSkillsChange} />
+                        <label htmlFor={pe.name}>{pe.name}</label>
                     </div>
                 ))}
             </div>
-            <div className={`skills-slide-container ${programmingOtherOpen ? "open" : ""}`}>
+            <div className={`skills-slide-container  ${programOtherOpen ? "open" : ""}`}>
                 <div className="button-wrapper1">
-                    <label className="lbl-title" >Add Additional Other Programming Skill</label>
+                    <label className="lbl-title" >Add New Programming Skill</label>
                     <label className="error-msg">&nbsp;</label>
                 </div>
-                <input type='text'  ref={proInputRef} className='input-field' placeholder='Please enter your skills or tools.'/>
-                <div className="empty-row-1">&nbsp;</div>
-                <div className="row-wrapper">
-                <button className="short-btn" onClick={addProgrammingSkill}>Add Skill</button>
-                <button className="short-btn" onClick={cancelProgrammingSkill}>Cancel</button>
+                <div className="row-wrapper-other">
+                    <input type='text' ref={programInputRef} className='input-field1' placeholder='Please enter your skills or tools.' />
+                    <button className="short-btn" onClick={addOtherProgramSkills}>Add Other Skill</button>
+                    <button className="short-btn" onClick={(e)=> setProgramOtherOpen(!programOtherOpen)}>Cancel</button>
                 </div>
             </div>
-            <br/>
-           <div className='step-title'>Database Management Skills</div><br />
+            {/*  Database Skills */}
+            <div className="step-topic-wrapper">
+                <div className='step-topic'>Database Skills</div>
+            </div>
+             <br/>
             <div className="check-box-container">
-                {databaseData.map((item, index) => (
+                {sortedDbSkills.map((pe, index) => (
                     <div className="checkbox-group">
-                            <input ref={(el) => {if (el) checkBoxDBRef.current[item.id] = el }} type="checkbox"  value={item.name} id={item.name} name={item.name}  onChange={(e) => handleDBChange(e)} defaultChecked={item.checked}/>
-                            <label htmlFor={item.name}>{item.name}</label>
+                        <input id={pe.name} ref={(el)=>{if (el) checkBoxPersonalRef.current[pe.id] = el}} type="checkbox" checked={pe.checked}  name={pe.name} onChange={databaseSkillsChange} />
+                        <label htmlFor={pe.name}>{pe.name}</label>
                     </div>
                 ))}
             </div>
-            
             <div className={`skills-slide-container ${databaseOtherOpen ? "open" : ""}`}>
                 <div className="button-wrapper1">
-                    <label className="lbl-title" >Add Additional orther Dabasebase Skill</label>
+                    <label className="lbl-title" >Add New Database Skill</label>
                     <label className="error-msg">&nbsp;</label>
                 </div>
-                <input type='text'  ref={dbInputRef} className='input-field' placeholder='Please enter your skills or tools.'/>
-                <div className="empty-row-1">&nbsp;</div>
-                <div className="row-wrapper">
-                <button className="short-btn" onClick={addDBSkill}>Add Skill</button>
-                <button className="short-btn" onClick={cancelDBSkill}>Cancel</button>
+               
+                <div className="row-wrapper-other">
+                    <input type='text' ref={dbInputRef} className='input-field1' placeholder='Please enter your skills or tools.' />
+                    <button className="short-btn" onClick={addOtherDatabaseSkills}>Add Other Skill</button>
+                    <button className="short-btn" onClick={(e)=> setDatabaseOtherOpen(!databaseOtherOpen)}>Cancel</button>
                 </div>
             </div>
-            
         </div>
-    
+        
         
     )
 }
