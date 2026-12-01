@@ -1,128 +1,11 @@
 import './step.css';
 import '~/components/css/master.css';
-//import { MsgState } from '~/pages/entry';
 import { useState, useEffect, useImperativeHandle } from 'react'
 import { actions, } from '~/store/cv-reducer'
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch } from '~/store/index';
 import { validateEducationForm } from '../validate-form';
-//import { GreenMsg } from '../message';
 import { GreenMsg, RedMsg } from '~/components/message';
-import { clear } from 'console';
-/*
-const Education =(props) =>{
-    const dispatch = useDispatch<AppDispatch>();
-    const [index,setIndex] = useState(0)
-    const [data,setData] = useState([{}])
-    const [qualification,setQualification] = useState('')
-    const [major,setMajor] = useState('')
-   
-    const handleChange = (e) =>{
-        e.preventDefault();
-    }
-    const handleBlur = (e) =>{
-        e.preventDefault();
-        const { name, value } = e.target;
-        dispatch(actions.updateEducation({ 'id': props.index, 'name': name, 'value': value }))
-    }
-    return(
-        <div className='step-container'>
-            <div className='sub-step-title'>Your Education:</div>
-            <div className='header-row-wrapper'>
-                <div className="lbl-wrapper">
-                    <label className="lbl-title">Universisity/College/Scrool Name<span className="asterick">*</span></label>
-                    <label className="error-msg">&nbsp;</label>
-                </div>
-                <div className="lbl-wrapper">
-                    <label className="lbl-title">&nbsp;</label>
-                    <label className="error-msg">Invalid</label>
-                </div>
-            </div>
-            <div className="row-wrapper">
-                <input type='text' className='input-field' placeholder='Please enter your position.' />
-            </div>
-            <div className='header-row-wrapper'>
-                <div className="lbl-wrapper">
-                    <label className="lbl-title">Degree/Diploma/Certificate<span className="asterick">*</span></label>
-                    <label className="error-msg">Invalid</label>
-                </div>
-                <div className="lbl-wrapper">
-                    <label className="lbl-title">Major</label>
-                    <label className="error-msg">Invalid</label>
-                </div>
-            </div>
-            
-            <div className="row-wrapper">
-                <input type='text' className='input-field' placeholder='Please enter your skills or tools."' />
-                <input type='text' className='input-field' placeholder='Please enter your skills or tools."' />
-            </div>
-            <div className='header-row-wrapper'>
-                <div className="lbl-wrapper">
-                    <label className="lbl-title">Start Year<span className="asterick">*</span></label>
-                    <label className="error-msg">Invalid</label>
-                </div>
-                <div className="lbl-wrapper">
-                    <label className="lbl-title">End Year</label>
-                    <label className="error-msg">Invalid</label>
-                </div>
-            </div>
-            <div className="row-wrapper">
-                <input type='text' className='input-field' placeholder='Please enter your skills or tools."' />
-                <input type='text' className='input-field' placeholder='Please enter your skills or tools."' />
-            </div>
-            <div className="header-row-wrapper">
-                <div className="lbl-wrapper">
-                    
-                    
-                </div>
-                <div className="lbl-wrapper">
-                    <label className="lbl-title">End Year</label>
-                    <label className="error-msg">Invalid</label>
-                </div>
-            </div>
-            
-            <div className="form-row">
-                 <div className="form-group">
-                    <label>Qualification</label>
-                    <input type="text" name={"qualification_" + props.index} placeholder="Qualification" defaultValue='' onChange={handleChange} onBlur={handleBlur}/>
-                </div>
-                <div className="form-group">
-                    <label>Major</label>
-                    <input type="text" name={"major_" + props.index}  placeholder="Major" defaultValue='' onChange={handleChange} onBlur={handleBlur}/>
-                </div>
-            </div>
-            <div className="form-row">
-                <div className="form-group">
-                    <label>Start Year</label>
-                      <input type="text" name={"startYear_" + props.index} placeholder="start Year" defaultValue='' onChange={handleChange} onBlur={handleBlur}/>
-            <option></option>
-                    
-                </div>
-                 <div className="form-group">
-                    <label>End Year</label>
-                    <input type="text" name={"endYear_" + props.index} placeholder="End Year" defaultValue='' onChange={handleChange} onBlur={handleBlur}/>
-                </div>
-                
-            </div>
-            <div className="form-row">
-                 <div className="form-group">
-                    <label>Institution</label>
-                    <input type="text" name={"Institution_" + index} placeholder="Institution" defaultValue={qualification} onChange={handleChange} onBlur={handleBlur}/>
-                </div>
-                
-            </div>
-            
-        </div>
-    )
-}
-*/
-interface FieldMsg {
-    qualification: string;
-    major: string;
-    university: string;
-    startYear: number;
-    endYear: number;
-}
 
 export enum MsgState {
     Idle = "IDLE", Valid = "VALID", Invalid = "INVALID"
@@ -130,13 +13,9 @@ export enum MsgState {
 }
     
 const Step2 = (props) => {
-    //const msg: Msg ={
-    //    ok: `\u2713`,
-    //    notOk: 'is required'
-    //}
-
+    
     const dispatch = useDispatch<AppDispatch>();
-    //const [eduId,setEduId] = useState(1)
+
     const [step2State,setStep2State] = useState(MsgState.Idle);
     const [qualification, setQualification] = useState('')
     const [major, setMajor] = useState('')
@@ -219,7 +98,6 @@ const Step2 = (props) => {
         }
 
     }
-
 
     const handleClick = (e) => {
         setButtonLabel('Add More Qualificaiton')
@@ -346,18 +224,7 @@ const Step2 = (props) => {
                 <button className="short-btn" onClick={addEducation}>{buttonLabel}</button>
                 <button className="short-btn" onClick={resetEducation}>Reset Education</button>
             </div>
-            {/*}
-            <div className='empty-row'>&nbsp;</div>
-            <div className="header-row-wrapper">
-                <div className="lbl-wrapper">
-                    <button onClick={handleClick} className='generic-btn'>{buttonLabel}</button>
-                    
-                </div>
-                <div className="lbl-wrapper">
-                    <button onClick={handleClick} className='generic-btn'>Reset</button>
-                </div>
-            </div>
-           */}
+            
         </div>
 
     )
