@@ -2,16 +2,17 @@ import { useAppSelector } from '~/store/hooks';
 import { selectPersonInfo } from '~/store/cv-reducer'
 
 export const validatePersonInfo = (personInfo) =>{
-   
-    let valid = false
+    console.log(personInfo)
+    let invalid = false
     if(personInfo.position === null &&
                personInfo.firstName === null &&
                personInfo.lastName === null &&
                personInfo.mobile === null &&
                personInfo.email === null &&
                personInfo.address === null){
-        return false;
+        invalid = true;
     }else{
-        return true;
+        invalid = false;
     }
+    return invalid;
 }

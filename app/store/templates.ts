@@ -1,5 +1,13 @@
 
-import { Template } from "./resume-type"
+//import { Template } from "./resume-type"
+export interface Template {
+    id?: number //will combine with template text
+    templateId?: number
+    type?:string
+    isImageProfileRequired?:  boolean
+    imageProfileStyle?: string //square,cicle
+    bgImage?: string
+}
 
 export const initClassicTemplates: Template[] = [
       { id: 1,type: "classic",templateId: 1,isImageProfileRequired: false, imageProfileStyle: "no", bgImage: "modern_wave2"},

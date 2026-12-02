@@ -4,9 +4,18 @@ import { Paragraph1,Paragraph, ExperiencTitleWrapper, ExperienceCompany, Experie
 import { useState, useEffect } from 'react';
 import { SkillGroup, Bullet, SkillContent } from '../modern/template9.styled';
 import { useAppSelector } from '~/store/hooks';
+import { selectedDbSkills, selectedPersonSkills,selectedProgramSkills,selectedTechnicSkills } from '~/store/cv-reducer';
 
 const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
     const cv = useAppSelector((state: any) => state.cv);
+    const selectedPSSkills = useAppSelector(selectedPersonSkills)
+    const selectedTCSkills = useAppSelector(selectedTechnicSkills);
+    const selectedPMSkills = useAppSelector(selectedProgramSkills);
+    const selectedDBSkills = useAppSelector(selectedDbSkills);
+    
+    for (const i of selectedPSSkills){
+        console.log(i.name)
+    }
     const [image, setImage] = useState(null);
     
     useEffect(() => {
@@ -67,19 +76,22 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                         </T.SquareWrapper>&nbsp;Personal Skills
                     </Header>
                 </Row>
+                
                 <Row>
                     <Content>
                         <SkillGroup>
-                            {cv.personalSkills.map((per, index) => (
-                                <div style={{ display: 'inline-flex', gap: '10px' }}>
+                            { selectedPSSkills.map((ps,index)=>(
+                                  <div style={{ display: 'inline-flex', gap: '15px' }}>
                                     <Bullet />
-                                    <SkillContent>{per}</SkillContent>
+                                    <SkillContent>{ps.name}</SkillContent>
                                 </div>
                             ))}
+                            
                         </SkillGroup>
                     </Content>
                 </Row>
-                {cv.technicalSkills.length > 0 &&
+                
+                {selectedTCSkills.length > 0 &&
                 <>
                 <Row>
                     <Header fontFamily='Neuropol' color={colorScheme.hex1} fontSize='0.8em'>
@@ -95,10 +107,10 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                 <Row>
                     <Content>
                         <SkillGroup>
-                            {cv.technicalSkills.map((per, index) => (
-                                <div style={{ display: 'inline-flex', gap: '10px' }}>
+                            {selectedTCSkills.map((ts, index) => (
+                                <div style={{ display: 'inline-flex', gap: '15px' }}>
                                     <Bullet />
-                                    <SkillContent>{per}</SkillContent>
+                                    <SkillContent>{ts.name}</SkillContent>
                                 </div>
                             ))}
                         </SkillGroup>
@@ -106,7 +118,8 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                 </Row>
                 </>
                 }  
-                {cv.programmingSkills.length > 0 &&
+                
+                {selectedPMSkills.length > 0 &&
                 <>
                 <Row>
                     <Header fontFamily='Neuropol' color={colorScheme.hex1} fontSize='0.8em'>
@@ -122,18 +135,19 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                 <Row>
                     <Content>
                         <SkillGroup>
-                            {cv.personalSkills.map((per, index) => (
+                            {selectedPMSkills.map((pm, index) => (
                                 <div style={{ display: 'inline-flex', gap: '10px' }}>
                                     <Bullet />
-                                    <SkillContent>{per}</SkillContent>
+                                    <SkillContent>{pm.name}</SkillContent>
                                 </div>
                             ))}
                         </SkillGroup>
                     </Content>
                 </Row>
                 </>
-                }  
-                {cv.databaseSkills.length > 0 &&
+                }
+               
+                {selectedDBSkills.length > 0 &&
                 <>
                 <Row>
                     <Header fontFamily='Neuropol' color={colorScheme.hex1} fontSize='0.8em'>
@@ -149,10 +163,10 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                 <Row>
                     <Content>
                         <SkillGroup>
-                            {cv.databaseSkills.map((per, index) => (
+                            {selectedDBSkills.map((db, index) => (
                                 <div style={{ display: 'inline-flex', gap: '10px' }}>
                                     <Bullet />
-                                    <SkillContent>{per}</SkillContent>
+                                    <SkillContent>{db.name}</SkillContent>
                                 </div>
                             ))}
                         </SkillGroup>
@@ -160,6 +174,7 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                 </Row>
                 </>
                 }
+                
                 <Row>
                     <Header fontFamily='Neuropol' color={colorScheme.hex1} fontSize='0.8em'>
                         <T.SquareWrapper>

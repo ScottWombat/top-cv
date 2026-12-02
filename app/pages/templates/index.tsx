@@ -15,7 +15,9 @@ const CVTemplates = () => {
     const [selectedValue, setSelectedValue] = useState(templateType)
     const dispatch = useAppDispatch()
     useEffect(() => {
+        
         if (templateType === 'abstract') {
+            
             setTemplates(abstractTemplates)
         } else if (templateType === 'modern') {
             setTemplates(modernTemplates)
@@ -88,7 +90,7 @@ const CVTemplates = () => {
                 <div className='g_wrapper'>
                 <div className="gallery">
                   {templates.map((tp,index) => (
-                    <Link  to={{ pathname: "/create", 
+                    <Link  to={{ pathname: "../entry", 
                     search: `?id=${tp.id}&templateId=${tp.templateId}&type=${tp.type}&isImageProfileRequired=${tp.isImageProfileRequired}&imageProfileStyle=${tp.imageProfileStyle}&bgImage=${tp.bgImage}` }}>
                      <div className="thumbnail-container">
                         <img src={`/templates/${selectedValue}/template${tp.id}.png`} alt="Thumbnail" />

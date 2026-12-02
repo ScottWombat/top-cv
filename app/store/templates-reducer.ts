@@ -1,6 +1,7 @@
 import { createSlice, createSelector } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
-import {  Template } from "./default-exports";
+//import {  ITemplate } from "./default-exports";
+import { Template } from './templates';
 import { initClassicTemplates, initModernTemplates, initAbstractTemplates } from './templates';
 
 interface TemplatesState {

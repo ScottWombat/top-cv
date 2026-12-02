@@ -9,13 +9,12 @@ import { GreenMsg, RedMsg } from '~/components/message';
 
 export enum MsgState {
     Idle = "IDLE", Valid = "VALID", Invalid = "INVALID"
-
 }
+
     
 const Step2 = (props) => {
-    
+   
     const dispatch = useDispatch<AppDispatch>();
-
     const [step2State,setStep2State] = useState(MsgState.Idle);
     const [qualification, setQualification] = useState('')
     const [major, setMajor] = useState('')

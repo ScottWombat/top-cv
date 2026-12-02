@@ -1,4 +1,5 @@
-export interface Template {
+/*
+export interface ITemplate {
     id?: number //will combine with template text
     templateId?: number
     type?:string
@@ -6,6 +7,7 @@ export interface Template {
     imageProfileStyle?: string //square,cicle
     bgImage?: string
 }
+*/    
 export interface IPersonInfo {
     profileImage?: string
     position?: any
@@ -53,10 +55,10 @@ export interface ILanguage{
     checked?: boolean
 }
 
-export interface ITemplate{
+export interface IList{
     id?: number
     name?: string
-    image?: string
-    style?: string
+    checked?: boolean;
+
 }
 

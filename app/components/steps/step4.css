@@ -1,0 +1,25 @@
+.step5-container{
+    width: 100%;
+    margin-top: 10px;
+}
+.step5-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top:10px;
+    position:relative;
+}
+.step5-topic-wrapper{
+    display:flex;
+    justify-content: space-between;
+}
+.step5-topic-error{
+    float:right;
+}
+.step5-topic{
+    font-family: 'Anton';
+    font-size:0.8rem;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}

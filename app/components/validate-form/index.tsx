@@ -84,6 +84,7 @@ export const validateEducationForm = (name,value) =>{
         msg = `${capName} is required`;
         status = MsgState.Invalid
       }else{
+       
         status = MsgState.Valid;
       }
    }else if(name === 'major'){
@@ -162,8 +163,7 @@ export const validateForm = (name, value) => {
         }
         return error;
     } else if (name === "lastName") {
-        console.log("last name");
-        console.log(value)
+       
         if (!value) {
             error = "Last name is required"
         } else {

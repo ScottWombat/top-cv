@@ -1,7 +1,8 @@
 import { createSlice, createSelector } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
-import { IPersonInfo, IEducation, IExperience, IReferee, ILanguage, ITemplate, Template } from "./default-exports";
+import { IList, IPersonInfo, IEducation, IExperience, IReferee, ILanguage} from "./default-exports";
 import { initClassicTemplates, initModernTemplates, initAbstractTemplates } from './templates';
+import { initPersonalSkills,initTechnicSkills,initProgramSkills,initDbSkills } from './init-skills';
 
 
 type ResumeState = {
@@ -48,8 +49,12 @@ const initLanguages: ILanguage[] = [
       { id: 10, name: "German", checked: false },
       { id: 11, name: "Italian", checked: false },
       { id: 12, name: "Thai", checked: false },
-      { id: 100, name: "Other", checked: false }
+      { id: 100, name: "Other Language", checked: false }
 ]
+const initList: IList[] = [
+      { id: 1, name: "English", checked: false }
+]
+/*
 const initTemplates: ITemplate[] = [
       { id: 1, name: "template12", image: "no", style: "classic" },
       { id: 2, name: "template38", image: "no", style: "classic" },
@@ -107,7 +112,7 @@ const initTemplates1: ITemplate[] = [
       { id: 25, name: "template36", image: "yes", style: "abstract" },
       { id: 26, name: "template37", image: "yes", style: "abstract" },
 ]
-
+*/
 interface MainState {
      //classicTemplates: Template[] | [Template],
       //modernTemplates: Template[] | [Template],
@@ -119,16 +124,17 @@ interface MainState {
       experiences: IExperience[] | [IExperience],
       education: IEducation[] | [IEducation],
       referees: IReferee[] | [IReferee],
-      referees_skip: boolean
+      referees_skip: boolean,
       skills: string[] | [string],
-      personalSkills: string[] | [string],
-      technicalSkills: string[] | [string],
-      programmingSkills: string[] | [string],
-      databaseSkills: string[] | [string],
+      personSkills: IList[] | [IList],
+      technicSkills: IList[] | [IList],
+      programSkills: IList[] | [IList],
+      dbSkills: IList[] | [IList],
       //languages: string[] | [string],
       lang: ILanguage[] | [ILanguage],
       career_objectives: string[] | [string],
-      professional_summary: string[] | [string]
+      professional_summary: string[] | [string],
+      sortBy: string
 }
 const initialState: MainState = {
       //classicTemplates: initClassicTemplates,
@@ -144,14 +150,15 @@ const initialState: MainState = {
       referees: [],
       referees_skip: false,
       skills: [],
-      personalSkills: [],
-      technicalSkills: [],
-      programmingSkills: [],
-      databaseSkills: [],
+      personSkills: initPersonalSkills,
+      technicSkills: initTechnicSkills,
+      programSkills: initProgramSkills,
+      dbSkills: initDbSkills,
       //languages: [],
       lang: initLanguages,
       career_objectives: [],
-      professional_summary: []
+      professional_summary: [],
+      sortBy: 'asc'
 }
 
 export const cvSlice = createSlice({
@@ -247,10 +254,69 @@ export const cvSlice = createSlice({
                   let newArray = state.referees.filter((_, i) => i !== action.payload.id)
                   state.referees = newArray
             },
+            updatePersonSkills:(state,action) =>{ 
+                  console.log(`id:${action.payload.id}`)
+                  const psSkill = state.personSkills.find((item) => item.name === action.payload.id);
+                  if(psSkill){
+                        psSkill.checked = action.payload.checked;
+                  }  
+            },
+            addOtherPersonSkill: (state,action) =>{
+                  state.personSkills = [...state.personSkills,action.payload]
+            },
+            updateTechnicSkills:(state,action) =>{ 
+                  const tnSkills = state.technicSkills.find((item) => item.name === action.payload.id);
+                  if(tnSkills){
+                        tnSkills.checked = action.payload.checked;
+                  }  
+            },
+            addOtherTechnicSkill: (state,action) =>{
+                  state.technicSkills = [...state.technicSkills,action.payload]
+            },
+            updateProgramSkills:(state,action) =>{ 
+                  const pgSkills = state.programSkills.find((item) => item.name === action.payload.id);
+                  if(pgSkills){
+                        pgSkills.checked = action.payload.checked;
+                  }  
+            },
+            addOtherProgramSkill: (state,action) =>{
+                  state.programSkills = [...state.programSkills,action.payload]
+            },
+            updateDbSkills:(state,action) =>{ 
+                  const dbSkills = state.dbSkills.find((item) => item.name === action.payload.id);
+                  if(dbSkills){
+                        dbSkills.checked = action.payload.checked;
+                  }  
+            },
+            addOtherDbSkill: (state,action) =>{
+                  state.dbSkills = [...state.dbSkills,action.payload]
+            },
+            addTechnicalSkills: (state,action) =>{
+                  state.technicSkills = [...state.technicSkills, action.payload.skill]
+            },
+            removeTechnicalSkills: (state,action) =>{
+                  state.technicSkills = state.technicSkills.filter((item) => item !== action.payload.skill)
+                  action.payload = "Removed"
+            },
+            addProgrammingSkills: (state,action) =>{
+                  state.programSkills = [...state.programSkills, action.payload.skill]
+            },
+            removeProgrammingSkills: (state,action) =>{
+                  state.programSkills = state.programSkills.filter((item) => item !== action.payload.skill)
+                  action.payload = "Removed"
+            },
+            addDatabaseSkills: (state,action) =>{
+                  state.dbSkills = [...state.dbSkills, action.payload.skill]
+            },
+            removeDatabaseSkills: (state,action) =>{
+                  state.dbSkills = state.dbSkills.filter((item) => item !== action.payload.skill)
+                  action.payload = "Removed"
+            },
+            /*
             addSkills: (state, action) => {
-
+                  
                   if (action.payload.group === 'personal') {
-                        state.personalSkills = [...state.personalSkills, action.payload.skill]
+                       // state.personalSkills = [...state.personalSkills, action.payload.skill]
                   } else if (action.payload.group === 'technical') {
                         state.technicalSkills = [...state.technicalSkills, action.payload.skill]
                   } else if (action.payload.group === 'programming') {
@@ -258,8 +324,10 @@ export const cvSlice = createSlice({
                   } else {
                         state.databaseSkills = [...state.databaseSkills, action.payload.skill]
                   }
+                  
 
-            },
+            }
+            */
             removeSkills: (state, action) => {
                   let newArray = state.skills.filter((_, i) => i !== action.payload.index)
                   state.skills = newArray
@@ -308,6 +376,9 @@ export const cvSlice = createSlice({
                   //console.log(str)
                   state.templateType = action.payload;
             },
+            setSortBy: (state,action)=>{
+                  state.sortBy = action.payload
+            }
       }
 })
 
@@ -327,7 +398,12 @@ export const {
       addEducation,
       updateEducation,
       resetEducation,
-      addSkills,
+      updatePersonSkills,
+      addTechnicalSkills,
+      removeTechnicalSkills,
+      addDatabaseSkills,
+      removeDatabaseSkills,
+      //addSkills,
       removeSkills,
       addLanguages,
       addOtherLanguage,
@@ -339,7 +415,7 @@ export const {
       clearProfessionalSummary,
       updateRefereesSkipStatus,
       updateTemplateType,
-     
+      setSortBy
 } = cvSlice.actions;
 
 export const getCV = (state) => state.cv;
@@ -351,6 +427,66 @@ export const selectSkills = (state) => state.cv.skills;
 export const selectExperiences = (state) => state.cv.experiences;
 export const selectRefereesSkip = (state) => state.cv.referees_skip;
 export const filterSelectedLanguages = (state) => state.cv.lang.filter(item => item.checked === true);
+export const selectCareerObjectives = (state) => state.cv.career_objectives;
+export const selectProfessionalSummary = (state) => state.cv.professional_summary;
+
+export const selectPersonSkills = (state:any) => state.cv.personSkills;
+export const selectTechnicSkills = (state) => state.cv.technicSkills;
+export const selectProgramSkills = (state) => state.cv.programSkills;
+export const selectDbSkills = (state) => state.cv.dbSkills;
+export const selectSortBy = (state) => state.cv.sortBy;
+
+export const selectPersonSorted = createSelector(
+  [selectPersonSkills, selectSortBy],
+  (items, sortBy) => {
+    return [...items].sort((a, b) => {
+      return sortBy === 'asc' ?  a.id - b.id : b.id - a.id;
+    });
+  }
+);
+export const selectedPersonSkills = createSelector(
+[selectPersonSkills],(items) => items.filter(item => item.checked === true)
+);
+
+export const selectTechnicSorted = createSelector(
+  [selectTechnicSkills, selectSortBy],
+  (items, sortBy) => {
+    return [...items].sort((a, b) => {
+      return sortBy === 'asc' ? a.id - b.id : b.id - a.id;
+    });
+  }
+);
+export const selectedTechnicSkills = createSelector(
+[selectTechnicSkills],(items) => items.filter(item => item.checked === true)
+);
+
+export const selectProgramSorted = createSelector(
+  [selectProgramSkills, selectSortBy],
+  (items, sortBy) => {
+    return [...items].sort((a, b) => {
+      return sortBy === 'asc' ? a.id - b.id : b.id - a.id;
+    });
+  }
+);
+export const selectedProgramSkills = createSelector(
+[selectProgramSkills],(items) => items.filter(item => item.checked === true)
+);
+
+
+export const selectDbSorted = createSelector(
+  [selectDbSkills, selectSortBy],
+  (items, sortBy) => {
+    return [...items].sort((a, b) => {
+      return sortBy === 'asc' ? a.id - b.id : b.id - a.id;
+    });
+  }
+);
+export const selectedDbSkills = createSelector(
+[selectDbSkills],(items) => items.filter(item => item.checked === true)
+);
+
+
+
 
 /*
 export const getColorScheme = (state ) => state.cv.colorScheme;
@@ -376,7 +512,8 @@ export const selectTemplateType = (state) => state.cv.templateType;
 export const selectTemplatesByStyle = createSelector(
       [selectItems, (state, style) => style], (items, style) => items.filter(item => item.style === style)
 );
-export const filterTemplatesByStyle = (state, style) => state.cv.templates.filter(item => item.style === style);
-
 */
+
+
+
 export default cvSlice.reducer;

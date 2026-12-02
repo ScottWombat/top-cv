@@ -8,7 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch } from '~/store/index';
 import { useAppSelector } from '~/store/hooks';
 import { actions,selectLanguages,addOtherLanguage,filterSelectedLanguages } from '~/store/cv-reducer';
-import languagesData from '~/components/json/languages.json';
+//import languagesData from '~/components/json/languages.json';
 
 const Languages = ({ ref,langError,onAction }) => {
     //console.log("DD")
@@ -25,7 +25,8 @@ const Languages = ({ ref,langError,onAction }) => {
     const [isChecked, setIsChecked] = useState(false);
     const [msg, setMsg] = useState<string>('');
     //const [selectedItems, setSelectedItems] = useState([]);
-    const [items, setItems] = useState(languagesData)
+    //const [items, setItems] = useState(languagesData)
+    const [items, setItems] = useState(languages)
    // const [txt, setTxt] = useState(null)
    // const [errorStatus,setErrorStatus] = useState<Status>(Status.Idle);
     const [langStatus,setLangStatus] = useState<boolean>(false)
@@ -115,6 +116,7 @@ const Languages = ({ ref,langError,onAction }) => {
     }
     const buttonOnClick = (e) => {
         e.preventDefault();
+        /*
         const new_id = 100 - languagesData.length;
         const other = otherRef.current.value
 
@@ -126,7 +128,7 @@ const Languages = ({ ref,langError,onAction }) => {
         dispatch(actions.addOtherLanguage({id:2000,name:other,checked:true}))
         dispatch(actions.updateLanguage("Other"));
         otherRef.current.value = "";
-      
+        */
     }
     const skipOnClick = (e) => {
         setIsSkip(!isSkip)

@@ -23,7 +23,7 @@ const NavBar = ()=>{
               </NavLink>
             </li>
             <li>
-              <NavLink to="/create" style={({ isActive }) => ({
+              <NavLink to="/entry" style={({ isActive }) => ({
               color: isActive ? "orange" : "#333",
               fontWeight: isActive ? "bold" : "normal",
               borderBottom: isActive ? "4px solid #333": "0"
