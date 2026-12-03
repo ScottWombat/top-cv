@@ -25,13 +25,19 @@ export const validateForm = (name, value) => {
         
     }else{
           // Regex matches: 1234567890 OR 123-456-7890 OR 123 456 7890
-        const phoneRegex = /^(\d{10}|\d{3}-\d{3}-\d{4}|\d{3}\s\d{3}\s\d{4})$/;
-        if (!phoneRegex.test(value)) {
-                error = "Mobile number is invalid";
-                return error;
+        if(value.length !== 10){
+            error = "10 ligit numbers are required";
+            return error;
         }
         
+        let phone = value.replace(/[\s-]/g, '');  
+        const regex = /^\d{10}$/;
+        if(!regex.test(phone)){
+            error = "Mobile number is invalid";
+                return error;
+        }
+       
     }
-    console.log(error)
+    
     return error;
 }
