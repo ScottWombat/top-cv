@@ -2,12 +2,12 @@ import { useState} from 'react';
 import { Colors,Color } from './index.styled';
 import { useAppSelector, useAppDispatch } from '~/store/hooks';
 import { getColors } from '~/store/color-scheme-reducer';
-//mport {updateColorScheme} from '@store/color-scheme-reducer'
+import {updateColorScheme} from '~/store/color-scheme-reducer'
 
 //import { AppDispatch } from '@store/index';
 //import { getDefaultColor,getColors } from '@store/color-scheme-reducer';
 //import { getPageMargin } from '@progress/kendo-react-pdf';
-const ColorMenu = () =>{
+const ColorMenu = (props) =>{
     //const [defaultColor,setDefaultColor] = useState({})
     const dispatch = useAppDispatch();
     const colors = useAppSelector(getColors);
@@ -15,11 +15,11 @@ const ColorMenu = () =>{
     const [colorSelected,setColorSelected] = useState(1)
   
     const onClick = (index) =>{
-       
+    
        let color = colors[index]
        setColorSelected(color.id)
-       //dispatch(updateColorScheme(color.id))
-       //props.colorOnSelected(color)
+       dispatch(updateColorScheme(color.id))
+       props.colorOnSelected(color)
     }
     return(
         <Colors>
