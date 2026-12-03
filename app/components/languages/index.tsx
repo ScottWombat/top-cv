@@ -16,46 +16,15 @@ export enum LanguageStatus{
 }
 
 const Languages = ({ ref, langError, onAction }) => {
-    //console.log("DD")
-    // console.log(langError)
-    const languages1 = useAppSelector(selectLanguages)
+
     const sortedLanguages = useAppSelector(selectLanguagesSorted)
     const languageCheckBoxRef = useRef<HTMLInputElement[]>([])
     const languageInputRef = useRef(null)
     const dispatch = useDispatch<AppDispatch>()
-    //const [isSelected, setIsSelected] = useState(false)
-    const otherRef = useRef(null);
+
     const [isOtherOpen, setIsOtherOpen] = useState(false)
-    const [isSkip, setIsSkip] = useState(false)
-    const [langInput, setLangInput] = useState("");
-    const [isChecked, setIsChecked] = useState(false);
-    //const [msg, setMsg] = useState<string>('');
-    //const [selectedItems, setSelectedItems] = useState([]);
-    //const [items, setItems] = useState(languagesData)
-    //const [items, setItems] = useState(languages)
-    // const [txt, setTxt] = useState(null)
-    // const [errorStatus,setErrorStatus] = useState<Status>(Status.Idle);
-    //const [langStatus, setLangStatus] = useState<boolean>(false)
-    //const [htmlString, setHtmlString] = useState<string>(`<p>&nbsp;</p>`)
     const [languagesState, setLanguagesState] = useState(LanguageStatus.Idle)
-    /*
-    useEffect(()=>{
-        setMsg("");
-    },[])
-    
-    useEffect(()=>{
-        let langs: any[] =languages.filter((lang) => lang.checked == true).map((lang)=> lang.name)
-        if(langs.length == 0 ){
-            
-        }else{
-           
-            
-        }
-    },[items,errorStatus])
-    useEffect(()=>{
-      
-    },[errorStatus])
-    */
+  
     const showErrMessage = (langError) => {
         if (!langError) {
             setLanguagesState(LanguageStatus.Invalid)
@@ -67,33 +36,13 @@ const Languages = ({ ref, langError, onAction }) => {
         triggerChildFunction: showErrMessage
     }))
 
-    /*
-    useEffect(() => {
-
-        let newArray = items.filter((item, i) => item.checked === true)
-        if (newArray.length === 0) {
-            setIsChecked(false);
-            setTxt("Language is required")
-        } else {
-            setIsChecked(true)
-        }
-    }, [items]);
-    */
-    useEffect(() => {
-       // languageInputRef.current[12].checked = isOtherOpen ? true : false;
-    }, [isOtherOpen])
-
 
     const onChange = (e) => {
         //e.preventDefault();
         const { id,name } = e.target;
-        //setErrorStatus(!errorStatus)
         if (name === 'Other Language') {
             setIsOtherOpen(!isOtherOpen)
-           // dispatch(actions.updateLanguage(name))
         } else {
-            alert("ddd")
-            alert(name)
             dispatch(actions.updateLanguage({id:id,name:{name}, checked:e.target.checked}))
         
         }
@@ -101,17 +50,14 @@ const Languages = ({ ref, langError, onAction }) => {
     }
     const addOtherLanguage = (e) => {
         e.preventDefault();
-        alert('ddd')
+       
         const otherInput = languageInputRef.current.value
         const new_id = 100 - sortedLanguages.length;
         dispatch(actions.addOtherLanguage({id:new_id,name:otherInput,checked:true}))
         setIsOtherOpen(!isOtherOpen);
         languageInputRef.current.value='';
     }
-    //const skipOnClick = (e) => {
-     //   setIsSkip(!isSkip)
-        //alert('d')
-   //}
+    
 
     return (
         <div className='ref-language-wrapper'>
@@ -130,24 +76,7 @@ const Languages = ({ ref, langError, onAction }) => {
 
                 </div>
             </div>
-            {/*
-            <br />
-            <div className="lang-container">
-                {languages.map((item, index) => (
-                    <div className="formGroup1">
-                        <input type="checkbox"
-                            ref={(el) => { if (el) languageCheckBoxRef.current[index] = el }}
-                            value={item.name}
-                            id={item.name}
-                            name={item.name}
-                            onChange={onChange}
-                            defaultChecked={item.checked}/>
-                        checked={item.checked ? true : false} />
-                        <label htmlFor={item.name}>{item.name}</label>
-                    </div>
-                ))}
-            </div>
-            */}
+           
             <br />
 
             <div className="lang-container">
@@ -160,7 +89,6 @@ const Languages = ({ ref, langError, onAction }) => {
                             name={item.name}
                             onChange={onChange}
                             defaultChecked={item.checked} />
-                        {/*checked={item.checked ? true : false} />*/}
                         <label htmlFor={item.name}>{item.name}</label>
                     </div>
                 ))}
