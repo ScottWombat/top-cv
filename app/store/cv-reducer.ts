@@ -291,6 +291,7 @@ export const cvSlice = createSlice({
             addOtherDbSkill: (state,action) =>{
                   state.dbSkills = [...state.dbSkills,action.payload]
             },
+            /*  
             addTechnicalSkills: (state,action) =>{
                   state.technicSkills = [...state.technicSkills, action.payload.skill]
             },
@@ -312,6 +313,7 @@ export const cvSlice = createSlice({
                   state.dbSkills = state.dbSkills.filter((item) => item !== action.payload.skill)
                   action.payload = "Removed"
             },
+            */
             /*
             addSkills: (state, action) => {
                   
@@ -327,17 +329,21 @@ export const cvSlice = createSlice({
                   
 
             }
-            */
+            
             removeSkills: (state, action) => {
                   let newArray = state.skills.filter((_, i) => i !== action.payload.index)
                   state.skills = newArray
             },
+            */
             updateLanguage: (state, action) => {
-                  const language = state.lang.find(item => item.name === action.payload);
+                  console.log("update langay")
+                  const language = state.lang.find(item => item.name === action.payload.id);
+                  console.log(language)
                   if (language) {
                         language.checked = !language.checked; // Direct mutation is safe here!
                   }
             },
+            /*
             addLanguages: (state, action) => {
                   //state.languages = [...state.languages, action.payload]
                    const language = state.lang.find(item => item.name === action.payload);
@@ -345,7 +351,10 @@ export const cvSlice = createSlice({
                         language.checked = !language.checked; // Direct mutation is safe here!
                   }
             },
+            */
             addOtherLanguage: (state,action) => {
+                  console.log("Add other language")
+                  console.log(action.payload)
                   state.lang = [...state.lang,action.payload]
             },
             /*
@@ -399,13 +408,13 @@ export const {
       updateEducation,
       resetEducation,
       updatePersonSkills,
-      addTechnicalSkills,
-      removeTechnicalSkills,
-      addDatabaseSkills,
-      removeDatabaseSkills,
+      //addTechnicalSkills,
+      //removeTechnicalSkills,
+      //addDatabaseSkills,
+      //removeDatabaseSkills,
       //addSkills,
-      removeSkills,
-      addLanguages,
+      //removeSkills,
+      //addLanguages,
       addOtherLanguage,
       addReferee,
       resetReferees,
@@ -436,6 +445,13 @@ export const selectProgramSkills = (state) => state.cv.programSkills;
 export const selectDbSkills = (state) => state.cv.dbSkills;
 export const selectSortBy = (state) => state.cv.sortBy;
 
+export const selectLanguagesSorted = createSelector(
+      [selectLanguages, selectSortBy],(items, sortBy) => {
+      return [...items].sort((a, b) => {
+         return sortBy === 'asc' ?  a.id - b.id : b.id - a.id;
+      });
+  }
+);
 export const selectPersonSorted = createSelector(
   [selectPersonSkills, selectSortBy],
   (items, sortBy) => {
