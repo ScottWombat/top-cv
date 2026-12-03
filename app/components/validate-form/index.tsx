@@ -180,30 +180,41 @@ export const validateForm = (name, value) => {
         return error;
     } else if (name === 'address') {
         if (!value) {
-            error = "Address is required"
+            error = "Location is required"
         }
+        //return error;
     } else if (name === 'email' || name === 'ref_email') {
        
         if (!value) {
             error = "Email is required"
         } else {
+          
             const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
             if (!emailRegex.test(value)) {
                 error = "Email is invalid"
             }
         }
-
+        return error
     } else if (name === 'mobile') {
-
+        //alert("dd")
         // Regex matches: 1234567890 OR 123-456-7890 OR 123 456 7890
-        const phoneRegex = /^(\d{10}|\d{3}-\d{3}-\d{4}|\d{3}\s\d{3}\s\d{4})$/;
+        //const phoneRegex = /^(\d{10}|\d{3}-\d{3}-\d{4}|\d{3}\s\d{3}\s\d{4})$/;
         if (!value) {
             error = "Mobile is required"
         } else {
-            if (!phoneRegex.test(value)) {
-                error = "Mobile number is invalid"
+            //const specialRegex = /[^\d]/
+            ////if(!specialRegex.test(value)){
+            //    error="Invalid mobile number"
+            //}
+            let phone = value.replace(/[\s-]/g, '');  
+           
+            const phoneRegex = /^\d$/;
+           
+            if (phoneRegex.test(phone)) {
+                error = "Invalid mobile number"
             }
         }
+        return error;
     }else if( name === 'name'){
         if (!value) {
             error = "Referee name is required"
@@ -212,6 +223,7 @@ export const validateForm = (name, value) => {
                 error = "Referee name must be at least 3 characters"
             }
         }
+        return error;
     }
     return error;
 }
