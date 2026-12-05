@@ -1,0 +1,82 @@
+
+.arrow1 {
+  border: solid black;
+  border-width: 0 4px 4px 0;
+  display: inline-block;
+  padding: 4px;
+}
+
+/*----*/
+.left-container {
+  display: flex;
+  position: relative;
+  margin-left:30px;
+}
+
+.arrow1 {
+  padding: 0.4rem;
+  box-shadow: 1px -1px #fff inset;
+  transform: rotate(-225deg);
+  opacity: 0;
+  position: absolute;
+}
+
+.arrow1-one {
+  /*animation: arrowMovement1 2s ease-in-out infinite;*/
+  opacity:1;
+} 
+.arrow1-two {
+  /*animation: arrowMovement1 2s 1s ease-in-out infinite;*/
+  opacity:0.5;
+  margin-left:10px;
+}
+
+.arrow1-lbl{
+  margin-left:25px;
+  margin-top: -3px;
+  font-family: 'Anton';
+ 
+}
+
+.arrow1-lbl:hover{
+  color:red;
+  text-decoration: underline;
+}
+
+
+.right-container {
+  display: flex;
+  position: relative;
+}
+.arrow2-wrapper{
+  text-align: center;
+  margin-top:5px;
+}
+.arrow2 {
+  padding: 0.5rem;
+  box-shadow: 4px -4px #000 inset;
+  transform: rotate(225deg);
+ 
+  position: absolute;
+  
+}
+
+.arrow2-one {
+  opacity:1;
+  margin-left:10px;
+}
+
+.arrow2-two {
+   opacity:0.5;
+}
+
+.arrow2-lbl{
+
+  font-family: 'Anton';
+  
+}
+.arrow2-lbl:hover{
+  color:red;
+  text-decoration: underline;
+}
+
