@@ -333,7 +333,7 @@ export const Experience = styled.div`
         margin-top:5px;
     }
 `;
-export const Bullet = styled.div`
+export const Bullet = styled.div<Props>`
 
 &:before {
 content: '';
@@ -345,7 +345,7 @@ margin-right:0px;
 width: 5px;
 height: 5px;
 color:#000;
-background-color: #fc9241;
+background-color: ${(props:Props) => props.hex1};;
 border-radius: 50%;
 padding:0px;
 }

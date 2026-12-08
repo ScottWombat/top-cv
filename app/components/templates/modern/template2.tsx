@@ -1,15 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
 import * as T from './template2.styled';
 import './main.css';
-import { useAppDispatch, useAppSelector } from '@store/hooks';
+import { useAppDispatch, useAppSelector } from '~/store/hooks';
+import { upperCase,capitalize } from '~/utils/app-utils';
+import { selectedDbSkills, selectedPersonSkills,selectedProgramSkills,selectedTechnicSkills } from '~/store/cv-reducer';
 
-const upperCase = (value: any) => {
-    return value === undefined ? '' : value.toUpperCase()
-}
-const capitalize = (str) => {
-    if (!str) return "";
-    return str.charAt(0).toUpperCase() + str.slice(1);
-};
 
 const formatPosition = (str) => {
     if (!str) return '';
@@ -20,11 +15,15 @@ const formatPosition = (str) => {
     }
     return final.trim()
 }
-const Template1 = ({ colorScheme }) => {
+const Template2 = ({ colorScheme }) => {
 
     const cv = useAppSelector((state: any) => state.cv);
     const firstName = capitalize(cv.personInfo.firstName)
     const lastName = upperCase(cv.personInfo.lastName)
+     const selectedPSSkills = useAppSelector(selectedPersonSkills)
+    const selectedTCSkills = useAppSelector(selectedTechnicSkills);
+    const selectedPMSkills = useAppSelector(selectedProgramSkills);
+    const selectedDBSkills = useAppSelector(selectedDbSkills);
     useEffect(() => {
         //console.log(cv.programmingSkills.length)
     })
@@ -67,52 +66,51 @@ const Template1 = ({ colorScheme }) => {
                      <T.LeftHeaderName>Languages</T.LeftHeaderName>
                     <T.Skills>
                        
-                        {cv.languages.map((lang, ref) => (
-                            <span><T.Bullet1 /><T.SkillName>{lang}</T.SkillName></span>
+                        {cv.lang.map((lang, ref) => (
+                            <>
+                            {lang.checked &&
+                            <span><T.Bullet1 />
+                            <T.SkillName>{lang.name}</T.SkillName>
+                            </span>}
+                            </>
                         ))}
                         
-                        {/*
-                            <li><T.Bullet/><T.SkillName>English</T.SkillName></li>
-                            <li><T.Bullet/><T.SkillName>German</T.SkillName></li>
-                        */}
+    
                     </T.Skills>
                     <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
                     <T.LeftHeaderName>Education</T.LeftHeaderName>
-                    <ul style={{marginLeft:'20px',color: 'red'}}>
+                
+                    <ul style={{marginLeft:'-20px'}}>
                     {cv.education.map((edu, ref) => (
                         <li style={{color:'#000'}}>
-                            <T.LeftHeader>{edu.qualification}/{edu.major}</T.LeftHeader>
+                            <T.LeftHeader>{edu.qualification}<br/>{edu.major}</T.LeftHeader>
                              <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
-                            <T.LeftHeader1>{edu.institution} &nbsp;&nbsp;{edu.startYear}-{edu.endYear}</T.LeftHeader1>
+                            <T.LeftHeader1>{edu.institution} <br/>{edu.startYear}-{edu.endYear}</T.LeftHeader1>
                         </li>
                     ))}
                     </ul>
-                   
                     
-                    <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
-                    <T.Skills>
-                        {cv.skills.map((skill, ref) => (
-                            <li><T.Bullet /><T.SkillName>{skill}</T.SkillName></li>
-                        ))}
-                    </T.Skills>
                     {!cv.referees_skip &&
                     <>
-                    <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
-                   
+                  
                     <T.LeftHeaderName>References</T.LeftHeaderName>
-
+                    <ul style={{marginLeft:'-20px'}}>
                     {cv.referees.map((ref, index) => (
-                        <div>
-                            <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
-                            <T.LeftHeaderRow>{ref.id}.&nbsp;{ref.name}</T.LeftHeaderRow>
+                        <li>
+                            
+                            <T.LeftHeaderRow>Name:{ref.name}</T.LeftHeaderRow>
                             <br/>
-                            <T.LeftHeaderRow>email:&nbsp;{ref.email}</T.LeftHeaderRow>
+                            <T.LeftHeaderRow>Email:{ref.email}</T.LeftHeaderRow>
                             <br/>
-                            <T.LeftHeaderRow>mobile:&nbsp;{ref.mobile}</T.LeftHeaderRow>
-                        </div>
+                            <T.LeftHeaderRow>Mobile:&nbsp;{ref.mobile}</T.LeftHeaderRow>
+                            <br/>
+                            <br/>
+                        </li>
+                        
                     ))}
+                    </ul>
                     </>
-                    }
+}
                     {/*}
                     <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
                     <T.LeftHeaderRow>1. Jobcob Leak</T.LeftHeaderRow>
@@ -128,16 +126,13 @@ const Template1 = ({ colorScheme }) => {
                     <T.ContentRightHeader>
                         <T.HeaderTitle><T.Dot hex1={colorScheme.hex1} ></T.Dot><T.RightHeaderName>Career Objectives</T.RightHeaderName></T.HeaderTitle>
                     </T.ContentRightHeader>
-                    {/*}
-                   <T.Paragraph>
-                    Analytical Data Analyst with 5+ years of experience in the financial sector, specializing in predictive modeling and data mining. Leveraged SQL and Tableau to streamline data cleaning processes, improving reporting efficiency by 35%. Expert at translating complex datasets into actionable strategies for cross-functional teams.
-                   </T.Paragraph>
-                   */}
+                   
                     {cv.career_objectives.map((objective, index) => (
                         <T.Paragraph>
                             {objective}
                         </T.Paragraph>
                     ))}
+                    
                     <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
                     <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
                     <T.ContentRightHeader>
@@ -149,7 +144,7 @@ const Template1 = ({ colorScheme }) => {
                             {summary}
                         </T.Paragraph>
                     ))}
-                    {/*}
+                   {/*}
                    <T.Paragraph>
                    {cv.personInfo.career_objective}
                    </T.Paragraph>
@@ -173,58 +168,66 @@ const Template1 = ({ colorScheme }) => {
                         <T.HeaderTitle><T.Dot hex1={colorScheme.hex1}></T.Dot><T.RightHeaderName>Personal Skills</T.RightHeaderName></T.HeaderTitle>
                     </T.ContentRightHeader>
                     <T.SkillGroup>
-                        {cv.personalSkills.map((skill, index) => (
+                        
+                        {selectedPSSkills.map((ps, index) => (
                             <div style={{ display: 'inline-flex', gap: '10px' }}>
-                                <T.Bullet />
-                                <T.SkillContent>{skill}</T.SkillContent>
+                                <T.Bullet hex1={colorScheme.hex1}/>
+                                <T.SkillContent>{ps.name}</T.SkillContent>
                             </div>
                         ))}
+                        
                     </T.SkillGroup>
-
-                    {cv.technicalSkills.length > 0 &&
+                    
+                    {selectedTCSkills.length > 0 &&
                         <div>
                             <T.ContentRightHeader>
                                 <T.HeaderTitle><T.Dot hex1={colorScheme.hex1}></T.Dot><T.RightHeaderName>Technical Skills</T.RightHeaderName></T.HeaderTitle>
                             </T.ContentRightHeader>
                             <T.SkillGroup>
-                                {cv.technicalSkills.map((skill, index) => (
+                                {selectedTCSkills.map((tc, index) => (
                                     <span style={{ display: 'inline-flex', gap: '10px' }}>
-                                        <T.Bullet />
-                                        <T.SkillContent>{skill}</T.SkillContent>
+                                        <T.Bullet hex1={colorScheme.hex1}/>
+                                        <T.SkillContent>{tc.name}</T.SkillContent>
                                     </span>
                                 ))}
                             </T.SkillGroup>
-                        </div>}
-
-                    {cv.programmingSkills.length > 0 &&
+                        </div>
+                    }
+                        
+                
+                    {selectedPMSkills.length > 0 &&
                         <div>
                             <T.ContentRightHeader>
                                 <T.HeaderTitle><T.Dot  hex1={colorScheme.hex1}></T.Dot><T.RightHeaderName>Programming Skills</T.RightHeaderName></T.HeaderTitle>
                             </T.ContentRightHeader>
                             <T.SkillGroup>
-                                {cv.programmingSkills.map((skill, index) => (
+                                {selectedPMSkills.map((pm, index) => (
                                     <span style={{ display: 'inline-flex', gap: '10px' }}>
-                                        <T.Bullet />
-                                        <T.SkillContent>{skill}</T.SkillContent>
+                                        <T.Bullet hex1={colorScheme.hex1}/>
+                                        <T.SkillContent>{pm.name}</T.SkillContent>
                                     </span>
                                 ))}
                             </T.SkillGroup>
-                        </div>}
-                    {cv.databaseSkills.length > 0 &&
+                        </div>
+                    }
+                        
+                    
+                    {selectedDBSkills.length > 0 &&
                         <div>
                             <T.ContentRightHeader>
                                 <T.HeaderTitle><T.Dot  hex1={colorScheme.hex1}></T.Dot><T.RightHeaderName>Database Management Skills</T.RightHeaderName></T.HeaderTitle>
                             </T.ContentRightHeader>
                             <T.SkillGroup>
-                                {cv.databaseSkills.map((skill, index) => (
+                                {selectedDBSkills.map((skill, index) => (
                                     <span style={{ display: 'inline-flex', gap: '10px' }}>
-                                        <T.Bullet />
-                                        <T.SkillContent>{skill}</T.SkillContent>
+                                        <T.Bullet hex1={colorScheme.hex1}/>
+                                        <T.SkillContent>{skill.name}</T.SkillContent>
                                     </span>
                                 ))}
                             </T.SkillGroup>
-                        </div>}
-
+                        </div>
+                    }
+                    
                     <T.ContentRightHeader>
                         <T.HeaderTitle><T.Dot  hex1={colorScheme.hex1}></T.Dot><T.RightHeaderName>Work Experience</T.RightHeaderName></T.HeaderTitle>
                     </T.ContentRightHeader>
@@ -239,21 +242,25 @@ const Template1 = ({ colorScheme }) => {
                         <div style={{ width: '50%', fontWeight:'bold',textAlign: 'right' }}>{exp.startYear}-{exp.endYear}</div>
                          </T.ExperiencTitleWrapper>
                          <T.Experience>
+                        {/*}
                          <ul className="exp_ul">
                          {exp.duty.map((d,inx) =>(
                             <li className="exp_li" id={inx}>{d}</li>
                          ))}    
-
                          </ul>
+                         */}
+                         {exp.duty.map((d,inx) =>(
+                            <>
+                             <span style={{ display: 'inline-flex', gap: '10px' }}>
+                                        <T.Bullet hex1={colorScheme.hex1}/>
+                                        <T.SkillContent>{d}</T.SkillContent>
+                                    
+                              </span>
+                              <br/>
+                              </>
+                              
+                         ))}    
                          </T.Experience>    
-                        {/*
-                        {console.log(${exp})}
-                        {exp.duty.map((res,inx)=>(
-                            <li>{res}</li>
-                        ))}
-                        */}
-                       
-                       
                        </>
                    
                     ))}
@@ -301,4 +308,4 @@ const Template1 = ({ colorScheme }) => {
     )
 }
 
-export default Template1;
+export default Template2;
