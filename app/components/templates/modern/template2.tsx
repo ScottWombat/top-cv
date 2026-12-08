@@ -1,7 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+
 import * as T from './template2.styled';
 import './main.css';
-import { useAppDispatch, useAppSelector } from '~/store/hooks';
+import { useAppSelector } from '~/store/hooks';
 import { upperCase,capitalize } from '~/utils/app-utils';
 import { selectedDbSkills, selectedPersonSkills,selectedProgramSkills,selectedTechnicSkills } from '~/store/cv-reducer';
 
@@ -24,9 +24,7 @@ const Template2 = ({ colorScheme }) => {
     const selectedTCSkills = useAppSelector(selectedTechnicSkills);
     const selectedPMSkills = useAppSelector(selectedProgramSkills);
     const selectedDBSkills = useAppSelector(selectedDbSkills);
-    useEffect(() => {
-        //console.log(cv.programmingSkills.length)
-    })
+    
     return (
         <T.Container>
             <T.BGLayer>
@@ -110,17 +108,8 @@ const Template2 = ({ colorScheme }) => {
                     ))}
                     </ul>
                     </>
-}
-                    {/*}
-                    <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
-                    <T.LeftHeaderRow>1. Jobcob Leak</T.LeftHeaderRow>
-                    <T.LeftHeaderRow>jacob.leak@gmail.com</T.LeftHeaderRow>
-                    <T.LeftHeaderRow>046265139</T.LeftHeaderRow>
-                    <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
-                    <T.LeftHeaderRow>2. Emma Simpsons</T.LeftHeaderRow>
-                    <T.LeftHeaderRow>jacob.leak@gmail.com</T.LeftHeaderRow>
-                    <T.LeftHeaderRow>046265139</T.LeftHeaderRow>
-                    */}
+                }
+                  
                 </T.ContentLeft>
                 <T.ContentRight>
                     <T.ContentRightHeader>
@@ -144,24 +133,7 @@ const Template2 = ({ colorScheme }) => {
                             {summary}
                         </T.Paragraph>
                     ))}
-                   {/*}
-                   <T.Paragraph>
-                   {cv.personInfo.career_objective}
-                   </T.Paragraph>
-                   */}
-                   {/*}
-                     <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
-                    <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
-                    <T.ContentRightHeader>
-                        <T.HeaderTitle><T.Dot></T.Dot><T.RightHeaderName>Education</T.RightHeaderName></T.HeaderTitle>
-                    </T.ContentRightHeader>
-                    {cv.education.map((edu, ref) => (
-                        <>
-                            <T.RightHeader><T.Bullet></T.Bullet>{edu.qualification}/{edu.major}</T.RightHeader>
-                            <T.RightHeader>{edu.institution} &nbsp;&nbsp;{edu.startYear}-{edu.endYear}</T.RightHeader>
-                        </>
-                    ))}
-                    */}
+                   
                     <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
                     <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
                     <T.ContentRightHeader>
@@ -242,13 +214,7 @@ const Template2 = ({ colorScheme }) => {
                         <div style={{ width: '50%', fontWeight:'bold',textAlign: 'right' }}>{exp.startYear}-{exp.endYear}</div>
                          </T.ExperiencTitleWrapper>
                          <T.Experience>
-                        {/*}
-                         <ul className="exp_ul">
-                         {exp.duty.map((d,inx) =>(
-                            <li className="exp_li" id={inx}>{d}</li>
-                         ))}    
-                         </ul>
-                         */}
+                        
                          {exp.duty.map((d,inx) =>(
                             <>
                              <span style={{ display: 'inline-flex', gap: '10px' }}>
@@ -265,44 +231,9 @@ const Template2 = ({ colorScheme }) => {
                    
                     ))}
                     
-                    {/*}
-                    <T.ExperiencTitleWrapper>
-                        <div style={{ width: '50%' }}>{cv.experience.position} | {cv.experience.company}</div>
-                        <div style={{ width: '50%', textAlign: 'right' }}>2022-Present</div>
-                    </T.ExperiencTitleWrapper>
-                    <T.Experience>
-                        <ul>
-                            <li>tes</li>
-                            <li>eee</li>
-                        </ul>
-                    </T.Experience>
-                    */}
-                    {/*}
-                    <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
-                    <T.ExperiencTitleWrapper>
-                        <div style={{ width: '50%' }}>Data Analyst | IBM</div>
-                        <div style={{ width: '50%', textAlign: 'right' }}>2022-Present</div>
-                    </T.ExperiencTitleWrapper>
-                    <T.Experience>
-                        <ul>
-                            <li>tes</li>
-                            <li>eee</li>
-                        </ul>
-                    </T.Experience>
-                    */}
+                
                 </T.ContentRight>
-                {/*}
-                <T.ContentRightHeader>
-                   <T.HeaderTitle><T.Dot></T.Dot><div style={{paddingLeft:'5px'}}>Objective</div></T.HeaderTitle>
-                  <div>eee</div>
-                  <div>eee</div>
-                </T.ContentRightHeader>
-                  <T.ContentRightHeader>
-                   <T.HeaderTitle><T.Dot></T.Dot><div style={{paddingLeft:'5px'}}>Objective</div></T.HeaderTitle>
-                  <div>eee</div>
-                  <div>eee</div>
-                </T.ContentRightHeader> 
-                */}
+                
             </T.ContentLayer>
         </T.Container>
     )
