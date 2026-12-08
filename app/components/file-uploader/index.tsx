@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react'
 import { actions, selectPersonInfo } from '~/store/cv-reducer'
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch} from 'react-redux';
 import { AppDispatch } from '~/store/index';
 import { useAppSelector } from '~/store/hooks';
 import './index.css';
 import {Trash} from '~/components/svg/trash';
-
 
 export const FileUploader = (props) => {
     //const [isImageUploaded, setIsImageUpload] = useState(false)
@@ -19,14 +18,7 @@ export const FileUploader = (props) => {
     useEffect(() => {
         props.uploadStatus(false)
     }, [])
-    useEffect(() => {
-        // console.log("image file change")
-        // console.log(imageString)
-        // dispatch(actions.updatePersonalInfo({profileImage: imageString}))
-        //const updatePersonInfo = 
-        //props.uploadStatus(true)
-        //dispatch(actions.updatePersonInfo({...personInfo,profileImage: imageFile}))
-    }, [imageFile])
+   
     const onDragOver = (event) => {
         //event.stopPropagation();
 
@@ -50,32 +42,22 @@ export const FileUploader = (props) => {
 
     }
     const handleFile = (files) => {
-        console.log('file')
-        // setImageFile(URL.createObjectURL(files[0]))
-        // setInterval( () => {
+       
         setImageEaseIn(true)
-        //if(files.length > 0){
-        //    console.log("enot emtpy")
-        //}
-        // },1000)
-
-
+        
         let reader = new FileReader()
         reader.readAsDataURL(files[0])
         reader.onloadend = () => {
-            //console.log('ddddd')
-            //console.log(reader.result)
             let result = reader.result
 
             setImageFile(result)
-            //console.log("imag")
-            //console.log(result)
+           
             dispatch(actions.updatePersonInfo({ ...personInfo, profileImage: result }))
         }
 
     }
     const trashOnclick = () => {
-         dispatch(actions.updatePersonInfo({ ...personInfo, profileImage: "/images/default-avatar.png" }))
+        dispatch(actions.updatePersonInfo({ ...personInfo, profileImage: "/images/default-avatar.png" }))
         setImageEaseIn(false)
     }
     const onMouseOver = () =>{
@@ -86,15 +68,7 @@ export const FileUploader = (props) => {
     }
     return (
         <div style={{ display: 'inline-flex', marginTop: '5px', height: '200px' }}>
-            {/*
-            <div className={imageEaseIn ? "ease-out active" : "ease-out"}>
-                <div className="img-edge"><img src={imageFile} /></div>
-                
-                <div style={{ marginTop: '-50px', marginLeft: '150px' }} onClick={trashOnclick}>
-                    <i className="fa-solid fa-trash-can font-icon-display" aria-hidden="true"></i>
-                </div>
-            </div>
-            */}
+            
             <div className={imageEaseIn ? 'space' : ''}></div>
             <div
                 onDragEnter={onDragEnter}
