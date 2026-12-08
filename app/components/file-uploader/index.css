@@ -1,0 +1,105 @@
+.image {
+  min-width: 100%;
+  max-width: 100%;
+  height: 180px;
+
+  padding-top: 4px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  animation: 3s linear slide-in,
+    3s ease-out 5s slide-out;
+}
+
+.ease-out {
+  width: 0;
+  overflow: hidden;
+  /*color: brown;*/
+
+
+  transition: 0.3s all ease;
+}
+
+.ease-out.active {
+  margin-left: 25px;
+  margin-top: 1px;
+  animation: expandWidth 2s ease-in-out forwards;
+}
+
+@keyframes expandWidth {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 200px;
+  }
+}
+
+
+
+.download-svg {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: 0px;
+
+}
+
+
+.img-edge {
+  border: 5px solid orange;
+  background-clip: padding-box;
+  border-image: url(data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjI1IiB3aWR0aD0iMjUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgMTBIM1YzaDdWMEgwWk0xNSAwdjNoN3Y3aDNWMFpNMCAxNVYyNUgxMFYyMkgzdi03em0yMiAwdjdoLTd2M0gyNVYxNVoiLz48L3N2Zz4=) 10 repeat;
+  border-image-outset: 0;
+  border-image-width: 2;
+  width: 190px;
+  height: 190px;
+
+}
+
+
+.trash{
+  margin-top: -50px;
+  margin-left: 160px;
+   z-index: 1000;
+   cursor: pointer;
+}
+/*
+.font-icon-display {
+  color: #ccc;
+  opacity: 0.9;
+  font-size: 20px;
+}
+
+.font-icon-display:hover {
+  color: #000;
+}
+.space {
+  width: 15px;
+}
+
+.preview {
+  width: 120px;
+  height: 120px;
+}
+
+@media (max-width: 768px) {
+  .file-txt1 {
+    font-size: 0.6rem;
+  }
+
+}
+
+.text-align {
+  text-align: center;
+
+}
+
+.file-txt1 {
+  text-align: center;
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+}
+
+*/
+ 
