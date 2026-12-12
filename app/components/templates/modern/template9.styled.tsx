@@ -27,7 +27,7 @@ export const ImageWrapper = styled.img<Props>`
     object-fit: cover;
     border-radius: 50%; 
     border: 1px solid rgba(255,255,255,0.9);
-
+    
 `;
 
 
@@ -40,6 +40,7 @@ export const CircleLayer = styled.div`
   color:black;
   z-index:3;
   overflow:hidden;
+ 
 `;
 export const BigCircle = styled.div<Props>`
   width: 500px;
@@ -47,7 +48,7 @@ export const BigCircle = styled.div<Props>`
   background-color: ${(p: Props) => p.bgColor};
   opacity:0.1;
   border-radius: 50%;
-  margin-left: 500px;
+  margin-left: 450px;
   margin-top: 100px;
 `
 export const SmallCircle = styled.div<Props>`
@@ -56,43 +57,53 @@ width: 300px;
   background-color: ${(p: Props) => p.bgColor};
   opacity:0.1;
   border-radius: 50%;
-  margin-left: -50px;
-  margin-top: 150px;
+  margin-left: 50px;
+  margin-top: 200px;
+  
 `
 export const ContentLayer = styled.div`
   position:absolute; /* Removes from normal flow */
   top: 0;
   left: 0;
+  left:0px;
+  right:0px;
   width: 100%;
   height: 100%;
   color:black;
-  z-index:4;
+  z-index:40;
   text-align:center;
+  
 `;
 
 export const FullName = styled.div<Props>`
-    font-family:'WireOne';
-    font-size:2.5rem;
+    font-family:'Neuropol';
+    font-size:1.8rem;
     font-weight:bold;
     text-align:center;
-    margin-top:0px;
-     color: ${(p: Props) => p.color || '#ccc'};
+    margin-bottom:10px;
+    color: ${(p: Props) => p.color || '#ccc'};
 `;
 export const Role = styled.div<Props>`
     font-family:'Neuropol';
     font-size:1.4rem;
     font-weight:bold;
     text-align:center;
-    margin-top:-10px;
-     color: ${(p: Props) => p.color || '#ccc'};
+   
+    color: rgba(0,0,0,0.4)};
 `;
-export const Info = styled.div`
+export const Info = styled.div<Props>`
     display: flex;
-    font-family: 'WireOne';
+    font-family: ${(p:Props)=>p.fontFamily ||'Unbounded'};
     letter-spacing:3px;
-    font-size:1.2em;
+    font-size:0.6em;
     justify-content: center;
+    margin-top:10px;
 `;
+
+export const InfoLabel = styled.div`
+  margin-top:2px;
+  padding:2px 2px 2px 4px;
+`
 export const Row = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -111,21 +122,29 @@ export const Header = styled.div<Props>`
     letter-spacing:2px;
 `;
 export const Content = styled.div`
-  width:88%;
+  width:85%;
   text-align:left;
+  padding-right:30px;
 `;
 
 export const Margin = styled.div<Props>`
      margin-top: ${(m: Props) => m.height || '50px'};
  `;
-
+export const EducationGroup = styled.div`
+   display: grid;
+   grid-template-columns: 250px 250px 250px;
+   width:100%;
+   font-size:0.8rem;
+   margin-top:10px;
+   position:relative;
+ `;
 export const SkillGroup = styled.div`
-    display:inline-flex;
-    flex-wrap: wrap;
-    width:100%;
-    font-size:0.8rem;
-    margin-top:10px;
-    position:relative;
+   display: grid;
+   grid-template-columns: 250px 250px 250px;
+   width:100%;
+   font-size:0.8rem;
+   margin-top:10px;
+   position:relative;
  `;
 
 export const SkillContent = styled.div<Props>`

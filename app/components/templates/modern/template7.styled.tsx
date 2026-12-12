@@ -13,13 +13,12 @@ export const ResumeContainer = styled.div<MainProps>`
   font-family: ${(m:MainProps) => m.fontFamily || 'Raleway'};
 `;
 export const Left = styled.div<MainProps>`
-  width: 530px;
+  width: 460px;
   background: ${(m:MainProps) => m.bgColor || '#fff'};
 `;
 export const Right = styled.div<MainProps>`
-  width: 280px;
-  background: #fff;
-  padding: 25px;
+  width: 350px;
+  
 `;
 
 export const ImageWrapper = styled.div`
@@ -31,26 +30,25 @@ export const ImageWrapper = styled.div`
 export const Image = styled.img<MainProps>`
  width:150px;
   height:150px;
-  border: 3px solid ${(m: MainProps) => m.fontColor};
+  border: 2px solid ${(m: MainProps) => m.fontColor};
 `
 export const Name = styled.div`
   text-align:center;
   font-family:'Neuropol';
-  font-size:1.2em;
+  font-size:1em;
   letter-spacing:1px;
   margin-top:20px;
 `;
 export const Position = styled.div`
   text-align:center;
   font-family:'Unbounded';
-  font-size:1.0em;
+  font-size:0.8em;
   letter-spacing:1px;
   margin-top:0px;
 `;
 
 export const RowRightHeader = styled.div<MainProps>`
-  margin-left: 0px;
-  margin-right:5px;
+  margin-left: 50px;
   text-align:left;
   font-size:1rem;
   line-height:1;
@@ -58,6 +56,7 @@ export const RowRightHeader = styled.div<MainProps>`
   border-bottom: 1px solid ${(m:MainProps) => m.borderColor || '#ff0000'};
   color: ${(m:MainProps) => m.bgColor || '#000'};
   display:flex;
+  width:200px;
 `;
 export const RowLeftHeader = styled.div<MainProps>`
   margin-left: 50px;
@@ -65,24 +64,45 @@ export const RowLeftHeader = styled.div<MainProps>`
   text-align:left;
   font-size:1rem;
   line-height:1;
-  margin-top:35px;
+  margin-top:15px;
   border-bottom: 1px solid ${(m:MainProps) => m.borderColor || '#ff0000'};
   color: ${(m:MainProps) => m.bgColor || '#000'};
   display:flex;
+ 
 `;
 export const SquareIcon = styled.div<MainProps>`
   display: inline-block;
   width: 15px;
   height: 15px;
   //border: 3px solid rgba(37, 150, 190,0.5);/* Green */
-  border: 4px solid ${(m: MainProps) => m.fontColor};
+  border: 2px solid ${(m: MainProps) => m.fontColor};
   //border-radius: 4rem 4rem 0 4rem;
-  opacity:0.4;
+  //border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+   border-radius: 50% 0% 50% 50%;
+  transform: rotate(-45deg);
+  opacity:0.6;
   vertical-align: middle;
   margin-right: 5px;
   margin-left:2px;
   margin-bottom:2px;
-  transform: skewX(-20deg); 
+ // transform: skew(-8deg, -4deg);
+  //transform: skewX(-18deg)
+`;
+export const SquareIcon1 = styled.div<MainProps>`
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  //border: 3px solid rgba(37, 150, 190,0.5);/* Green */
+  border: 4px solid ${(m: MainProps) => m.fontColor};
+  border-radius: 4rem 4rem 0 4rem;
+  
+  opacity:0.6;
+  vertical-align: middle;
+  margin-right: 5px;
+  margin-left:2px;
+  margin-bottom:2px;
+  //transform: skewX(-20deg); 
+  
 `;
 export const Bullet = styled.div<MainProps>`
   width: 5px;
@@ -102,8 +122,35 @@ export const Header  = styled.div<MainProps>`
   font-size:1rem;
   letter-spacing:2px;
   color:${(m: MainProps) => m.fontColor || '#000'};
-`;
-export const UL = styled.ul`
   margin-top:5px;
-  margin-left:15px;
 `;
+export const ULWrapper = styled.div`
+ 
+  margin-left:20px;
+`
+export const UL = styled.ul`
+  margin: 15px 0 0 55px;
+  padding: 0;
+  justify-content: space-between;
+  display:flex;
+  flex-direction: column;
+  width:90%;
+  text-align:center;
+  
+`;
+export const LI = styled.li`
+  width:85%;
+  text-align: justify;
+  margin-top:0;
+`
+export const SubULWrapper = styled.div`
+  margin-left:15px;
+`
+
+export const Bold = styled.div`
+  font-weight:bold;
+`
+export const RightUL  = styled.ul`
+ margin-left:50px;
+  
+`

@@ -1,25 +1,35 @@
 import * as T from './template9.styled';
 import * as A from '../app.styled';
-import { capitalize, upperCase } from '@components/utils/app-utils';
-import { useAppSelector } from '@store/hooks';
+import { capitalize, upperCase } from '~/utils/app-utils';
+import { useAppSelector } from '~/store/hooks';
+import { selectedLanguages,selectedDbSkills, selectedPersonSkills,selectedProgramSkills,selectedTechnicSkills } from '~/store/cv-reducer';
+import { SquareBox,Mobile,Email,Location } from '~/components/svg/quotes';
 const Template9 = ({ colorScheme }) => {
     const cv = useAppSelector((state: any) => state.cv);
+    const selectedPSSkills = useAppSelector(selectedPersonSkills)
+    const selectedTCSkills = useAppSelector(selectedTechnicSkills);
+    const selectedPMSkills = useAppSelector(selectedProgramSkills);
+    const selectedDBSkills = useAppSelector(selectedDbSkills);
+    const selectedLang = useAppSelector(selectedLanguages);
     const firstName = capitalize(cv.personInfo.firstName)
     const lastName = upperCase(cv.personInfo.lastName)
     return (
         <T.TemplateContainer>
+            
             <T.CircleLayer>
                 <T.BigCircle bgColor={colorScheme.hex3} />
                 <T.SmallCircle bgColor={colorScheme.hex4} />
             </T.CircleLayer>
+            
             <T.ContentLayer>
                 <A.Empty height={'35px'} />
                 <T.ImageWrapper src={cv.personInfo.profileImage} />
                 <T.FullName color={colorScheme.hex1}>{firstName}&nbsp;{lastName}</T.FullName>
-                <T.Role color={colorScheme.hex1}>{cv.personInfo.position}</T.Role>
-                <T.Info>{cv.personInfo.email}&nbsp;|&nbsp;{cv.personInfo.mobile}&nbsp;|&nbsp;{cv.personInfo.address}</T.Info>
-                <A.Empty height={'25px'} />
+                <T.Role>{cv.personInfo.position}</T.Role>
+                <T.Info><Email/>&nbsp;<T.InfoLabel>{cv.personInfo.email}</T.InfoLabel><Mobile/><T.InfoLabel>{cv.personInfo.mobile}</T.InfoLabel><Location/><T.InfoLabel>{cv.personInfo.address}</T.InfoLabel></T.Info>
+               <A.Empty height={'15px'} />
                 <T.Row>
+                    <SquareBox fill={colorScheme.hex1}/>&nbsp;
                     <T.Header color={colorScheme.hex1}>Career Objectives</T.Header>
                 </T.Row>
                 <T.Row>
@@ -31,8 +41,9 @@ const Template9 = ({ colorScheme }) => {
                                             ))}
                     </T.Content>
                 </T.Row>
-                <A.Empty height={'20px'} />
+                <A.Empty/>
                 <T.Row>
+                    <SquareBox fill={colorScheme.hex1}/>&nbsp;
                     <T.Header color={colorScheme.hex1}>Professional Summary</T.Header>
                 </T.Row>
                 <T.Row>
@@ -44,91 +55,105 @@ const Template9 = ({ colorScheme }) => {
                                             ))}
                     </T.Content>
                 </T.Row>
-                <A.Empty height={'20px'} />
+                <A.Empty/>
                 <T.Row>
+                    <SquareBox fill={colorScheme.hex1}/>&nbsp;
                     <T.Header color={colorScheme.hex1}>Personal Skills</T.Header>
                 </T.Row>
                 <T.Row>
                     <T.Content>
                         <T.SkillGroup>
-                            {cv.personalSkills.map((per, index) => (
+                            {selectedPSSkills.map((per, index) => (
                                 <div style={{ display: 'inline-flex', gap: '10px' }}>
                                     <T.Bullet />
-                                    <T.SkillContent>{per}</T.SkillContent>
+                                    <T.SkillContent>{per.name}</T.SkillContent>
                                 </div>
                             ))}
                         </T.SkillGroup>
                     </T.Content>
                 </T.Row>
-                <A.Empty height={'20px'} />
+                 {selectedTCSkills.length > 0 &&
+                 <>
                 <T.Row>
+                    <SquareBox fill={colorScheme.hex1}/>&nbsp;
                     <T.Header color={colorScheme.hex1}>Technical Skills</T.Header>
                 </T.Row>
                 <T.Row>
                     <T.Content>
                          <T.SkillGroup>
-                            {cv.technicalSkills.map((tec, index) => (
+                            {selectedTCSkills.map((tec, index) => (
                                 <div style={{ display: 'inline-flex', gap: '10px' }}>
                                     <T.Bullet />
-                                    <T.SkillContent>{tec}</T.SkillContent>
+                                    <T.SkillContent>{tec.name}</T.SkillContent>
                                 </div>
                             ))}
                         </T.SkillGroup>
                     </T.Content>
                 </T.Row>
-                <A.Empty height={'25px'} />
+                </>
+                }
+                {selectedPMSkills.length > 0 &&
+                <>
                 <T.Row>
+                    <SquareBox fill={colorScheme.hex1}/>&nbsp;      
                     <T.Header color={colorScheme.hex1}>Programming Skills</T.Header>
                 </T.Row>
                 <T.Row>
                     <T.Content>
                          <T.SkillGroup>
-                            {cv.programmingSkills.map((pro, index) => (
+                            {selectedPMSkills.map((pro, index) => (
                                 <div style={{ display: 'inline-flex', gap: '10px' }}>
                                     <T.Bullet />
-                                    <T.SkillContent>{pro}</T.SkillContent>
+                                    <T.SkillContent>{pro.name}</T.SkillContent>
                                 </div>
                             ))}
                         </T.SkillGroup>
                     </T.Content>
                 </T.Row>
-                <A.Empty height={'20px'} />
+                </>
+                        }
+                 {selectedDBSkills.length > 0 &&
+                <>
                 <T.Row>
+                    <SquareBox fill={colorScheme.hex1}/>&nbsp;
                     <T.Header color={colorScheme.hex1}>Database Skills</T.Header>
                 </T.Row>
                 <T.Row>
                     <T.Content>
                          <T.SkillGroup>
-                            {cv.databaseSkills.map((dat, index) => (
+                            {selectedDBSkills.map((dat, index) => (
                                 <div style={{ display: 'inline-flex', gap: '10px' }}>
                                     <T.Bullet />
-                                    <T.SkillContent>{dat}</T.SkillContent>
+                                    <T.SkillContent>{dat.name}</T.SkillContent>
                                 </div>
                             ))}
                         </T.SkillGroup>
                     </T.Content>
                 </T.Row>
-                <A.Empty height={'20px'} />
+                </>
+                }
                 <T.Row>
+                    <SquareBox fill={colorScheme.hex1}/>&nbsp;
                     <T.Header color={colorScheme.hex1}>Education</T.Header>
                 </T.Row>
                 <T.Row>
                     <T.Content>
-                        <T.SkillGroup>
+                        <T.EducationGroup>
                             {cv.education.map((edu, index) => (
-                                <div style={{ display: 'inline-flex', gap: '10px' }}>
+                                     <div style={{ display: 'inline-flex', gap: '10px' }}>
                                     <T.Bullet />
-                                    <T.SkillContent width={'320px'}>{edu.qualification}<br/>{edu.major}<br/>{edu.startYear}-{edu.endYear}</T.SkillContent>
-                                </div>
+                                    <T.SkillContent width={'220px'}>{edu.qualification}<br/>{edu.major}<br/>{edu.startYear}-{edu.endYear}</T.SkillContent>
+                                    </div>
                             ))}
-                        </T.SkillGroup>
+                        </T.EducationGroup>
                     </T.Content>
                 </T.Row>
-                <A.Empty height={'30px'} />
+                {cv.education.length > 0 && <A.Empty height="25px"/>}
                 <T.Row>
+                    <SquareBox fill={colorScheme.hex1}/>&nbsp;
                     <T.Header color={colorScheme.hex1}>Work Experience</T.Header>
                 </T.Row>
-                <A.Empty height={'10px'} />
+               <A.Empty/>
                 <T.Row>
                     <T.Content>
                          {cv.experiences.map((exp, index) => (
@@ -146,32 +171,31 @@ const Template9 = ({ colorScheme }) => {
                         
                                                  </ul>
                                                  </T.Experience>    
-                                              
-                                               
-                                               
                                                </>
                                            
                                             ))}
                     </T.Content>
                 </T.Row>
-                <A.Empty height={'20px'} />
                 <T.Row>
+                    <SquareBox fill={colorScheme.hex1}/>&nbsp;
                     <T.Header color={colorScheme.hex1}>Languages</T.Header>
                 </T.Row>
                 <T.Row>
                     <T.Content>
                         <T.SkillGroup>
-                            {cv.languages.map((lang, index) => (
+                            {selectedLang.map((lang, index) => (
                                 <div style={{ display: 'inline-flex', gap: '10px' }}>
                                     <T.Bullet />
-                                    <T.SkillContent>{lang}</T.SkillContent>
+                                    <T.SkillContent>{lang.name}</T.SkillContent>
                                 </div>
                             ))}
                         </T.SkillGroup>
                     </T.Content>
                 </T.Row>
-                <A.Empty height={'20px'} />
+                {!cv.referees_skip &&
+                <>
                 <T.Row>
+                    <SquareBox fill={colorScheme.hex1}/>&nbsp;
                     <T.Header color={colorScheme.hex1}>References</T.Header>
                 </T.Row>
                 <T.Row>
@@ -187,6 +211,8 @@ const Template9 = ({ colorScheme }) => {
 
                     </T.Content>
                 </T.Row>
+                </>
+                }
             </T.ContentLayer>
         </T.TemplateContainer>
     )
