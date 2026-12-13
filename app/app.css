@@ -103,9 +103,22 @@ input:focus::placeholder {
 }
 
 @media print {
+  html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }  
   * {
     box-shadow: none !important;
     text-shadow: none !important;
+  }
+  .new_page {
+    /* Legacy fallback for older browsers */
+    page-break-before: always;
+    /* Modern CSS standard */
+    break-before: page;
+    padding-top: 10rem; 
+
   }
 }
 
