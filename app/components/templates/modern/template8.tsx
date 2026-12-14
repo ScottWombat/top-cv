@@ -1,97 +1,199 @@
 
 import styles from './template8.module.css'
-
-const Template8 = () => {
+import { useAppSelector } from '~/store/hooks';
+import { capitalize, upperCase } from '~/utils/app-utils';
+import { selectedLanguages, selectedDbSkills, selectedPersonSkills, selectedProgramSkills, selectedTechnicSkills } from '~/store/cv-reducer';
+import { SquareBox } from '~/components/svg/quotes';
+import ImageCover from './template8.styled';
+const Template8 = ({ colorScheme }) => {
+    const cv = useAppSelector((state: any) => state.cv);
+    const selectedPSSkills = useAppSelector(selectedPersonSkills)
+    const selectedTCSkills = useAppSelector(selectedTechnicSkills);
+    const selectedPMSkills = useAppSelector(selectedProgramSkills);
+    const selectedDBSkills = useAppSelector(selectedDbSkills);
+    const selectedLang = useAppSelector(selectedLanguages);
+    const firstName = capitalize(cv.personInfo.firstName)
+    const lastName = upperCase(cv.personInfo.lastName)
+    const fullName = firstName + " " + lastName;
     return (
         <div className={styles.page_container}>
-            <div className={styles.page_header}>
-                <div className={styles.image_wrapper}>
-                    <img className={styles.image_cover} src="/temp/man2.jpg" />
-                    <div className={styles.name}>Json Bourne</div>
-                    <div className={styles.title}>Data Scientist</div>
-                    <span className={styles.page_contact}>
-                        <div>
-                            <i className="fa-solid fa-envelope" style={{ color: '#728FCE' }}></i>
-                            &nbsp;hrevit@gmail.com
+            <div>
+                <div className={styles.page_header}>
+                    <div className={styles.image_wrapper}>
+                        <ImageCover fill={colorScheme.hex1} src={cv.personInfo.profileImage} />
+
+                        <div className={styles.name}>{fullName}</div>
+                        <div className={styles.title}>{cv.personInfo.position}</div>
+                        <span className={styles.page_contact}>
+                            <div>
+                                {cv.personInfo.email}
+                            </div>
+                            <div className={styles.bar}>|</div>
+                            <div>
+                                {cv.personInfo.mobile}
+                            </div>
+                            <div className={styles.bar}>|</div>
+                            <div>
+                                {cv.personInfo.address}
+                            </div>
+                        </span>
+                    </div>
+                </div>
+                <div className={styles.page_row}>
+                    <span className={styles.header_wrapper}>
+                        <div className={styles.resume__section_title}>
+                            <SquareBox fill={colorScheme.hex1} />&nbsp;
+                            Career Objectives
                         </div>
-                        <div className={styles.bar}>|</div>
-                        <div><i className="fa-solid fa-phone" style={{ color: '#728FCE' }}></i>&nbsp;+61 0403 872130</div>
-                        <div className={styles.bar}>|</div>
-                        <div><i className="fa-solid fa-location-dot" style={{ color: '#728FCE' }}></i>&nbsp;7 Comet St Pelican Waters QLD 4551 Australia</div>
                     </span>
-                </div>
-            </div>
-            <div className={styles.page_row}>
-                <span className={styles.header_wrapper}>
-                    <div className={styles.resume__section_title}>
-                        <i className="fa-solid fa-pen-to-square"></i>
-                        &nbsp;&nbsp;
-                        <h2>About Me</h2>
+                    <div className="career-wrapper">
+                        <ul className={styles.ul_style}>
+                            {cv.career_objectives.map((objective, index) => (
+                                <li>
+                                    {objective}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
-                </span>
-                <p className={styles.para_wrapper}>
-                    Results-driven, customer-focused, highly organized and analytical Software Engineer with experience in design, development, integration, and delivery of web applications. Project Management expertise from initial idea and development phase (vision/analysis), performing all design/architecture work and delivering the completed product. Strong analytical skills, with deep expertise in the end-to-end development of software products.
-                </p>
-
-                <div className={styles.row}>
-                    <div className={styles.column1}>
-                        <div style={{ width: '100%' }}>
-                            <div className={styles.resume__section_title}>
-                                <i className="fa-solid fa-pen-to-square"></i>
-                                &nbsp;&nbsp;
-                                <h2>History Experience</h2>
-                            </div>
-                            <ul className={styles.ul_style}>
-                                <li>Senior Data Scientist / MLOps with 5 years of experience.</li>
-                                <li>Experienced in developing commercially successful data-related products from scratch and deploying them to production.</li>
-                                <li>Managed and mentored a team of data scientists.</li>
-                                <li>Expert in Decision Tree-based ML models, MLOps and ML in Cloud (AWS SageMaker)</li>
-                            </ul>
-                            <br/>
-                            <div className={styles.resume__section_title}>
-                                <i className="fa-solid fa-pen-to-square"></i>
-                                &nbsp;&nbsp;
-                                <h2>History Experience</h2>
-                            </div>
-                            <ul className={styles.ul_style}>
-                                <li>Senior Data Scientist / MLOps with 5 years of experience.</li>
-                                <li>Experienced in developing commercially successful data-related products from scratch and deploying them to production.</li>
-                                <li>Managed and mentored a team of data scientists.</li>
-                                <li>Expert in Decision Tree-based ML models, MLOps and ML in Cloud (AWS SageMaker)</li>
-                            </ul>
-                    </div>
-                    </div><div className={styles.column2} >
+                    <span className={styles.header_wrapper}>
                         <div className={styles.resume__section_title}>
-                            <i className="fa-solid fa-pen-to-square"></i>
-                            &nbsp;&nbsp;
-                            <h2>Education</h2>
+                            <SquareBox fill={colorScheme.hex1} />&nbsp;
+                            Professional Summary
                         </div>
-                        <div style={{ width: '100%' }}>
-                            <ul className={styles.ul_style}>
-                                <li>Senior Data Scientist / MLOps with 5 years of experience.</li>
-                                <li>Experienced in developing commercially successful data-related products from scratch and deploying them to production.</li>
-                                <li>Managed and mentored a team of data scientists.</li>
-                                <li>Expert in Decision Tree-based ML models, MLOps and ML in Cloud (AWS SageMaker)</li>
-                            </ul>
-                        </div>
-                       
-                        <div className={styles.resume__section_title}>
-                            <i className="fa-solid fa-pen-to-square"></i>*
-                            &nbsp;&nbsp;
-                            <h2>Skills</h2>
-                        </div>
-                        <div style={{ width: '100%' }}>
-                            <ul className={styles.ul_style}>
-                                <li>Senior Data Scientist / MLOps with 5 years of experience.</li>
-                                <li>Experienced in developing commercially successful data-related products from scratch and deploying them to production.</li>
-                                <li>Managed and mentored a team of data scientists.</li>
-                                <li>Expert in Decision Tree-based ML models, MLOps and ML in Cloud (AWS SageMaker)</li>
-                            </ul>
-                        </div>
+                    </span>
+                    <div className="career-wrapper">
+                        <ul className={styles.ul_style}>
+                            {cv.professional_summary.map((sum, index) => (
+                                <li>
+                                    {sum}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
+
+                    <div className={styles.row}>
+                        <div className={styles.column1}>
+                            <div style={{ width: '100%' }}>
+                                <div className={styles.resume__section_title}>
+                                    <SquareBox fill={colorScheme.hex1} />&nbsp;&nbsp;
+                                    <div className={styles.title_header}>Work Experience</div>
+                                </div>
+                                {cv.experiences.map((exp, index) => (
+                                    <>
+                                        <div className={styles.title_header}>{exp.company}&nbsp;-&nbsp;{exp.startYear}-{exp.endYear}</div>
+                                        <div className={styles.title_header}>{exp.position}</div>
+                                        <ul>
+                                            {exp.duty.map((d, inx) => (
+                                                <li id={inx}>{d}</li>
+                                            ))}
+                                        </ul>
+                                    </>
+
+                                ))}
+                                <br />
+                                <div className="break_before">
+                                    <div className={styles.resume__section_title}>
+                                        <SquareBox fill={colorScheme.hex1} />&nbsp;&nbsp;
+                                        <div className={styles.title_header}>Languages</div>
+                                    </div>
+                                    <div style={{ width: '100%' }}>
+                                        <ul className={styles.ul_style}>
+                                            {selectedLang.map((db, inx) => (
+                                                <li id={inx}>{db.name}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div className="break_after">
+                                    <div className={styles.resume__section_title}>
+                                        <SquareBox fill={colorScheme.hex1} />&nbsp;&nbsp;
+                                        <div className={styles.title_header}>Education</div>
+                                    </div>
+                                    <ul className={styles.ul_style}>
+                                        {cv.education.map((edu, index) => (
+                                            <li>{edu.qualification}<br />{edu.major}<br />{edu.startYear}-{edu.endYear}</li>
+                                        ))}
+                                    </ul>
+                                  
+                                        <div className={styles.resume__section_title}>
+                                            <SquareBox fill={colorScheme.hex1} />&nbsp;&nbsp;
+                                            <div className={styles.title_header}>References</div>
+                                        </div>
+                                        <ul className={styles.ul_style}>
+                                            {cv.referees.map((ref, index) => (
+                                                <li>{ref.name}<br />{ref.email}<br />{ref.mobile}</li>
+
+                                            ))}
+                                        </ul>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <div className={styles.column2} >
+                            <div className={styles.resume__section_title}>
+                                <SquareBox fill={colorScheme.hex1} />&nbsp;&nbsp;Personal Skills
+                            </div>
+                            <div style={{ width: '100%' }}>
+                                <ul className={styles.ul_style}>
+                                    {selectedPSSkills.map((d, inx) => (
+                                        <li id={inx}>{d.name}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <div className="break_before">   
+                            {  selectedTCSkills.length > 0 &&  
+                            <>
+                            <div className={styles.resume__section_title}>
+                                <SquareBox fill={colorScheme.hex1} />&nbsp;&nbsp;Technical Skills
+                            </div>
+                            <div style={{ width: '100%' }}>
+                                <ul className={styles.ul_style}>
+                                    {selectedTCSkills.map((tc, inx) => (
+                                        <li id={inx}>{tc.name}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                            </>
+                            }
+                            </div>
+                            <div className="break_after">   
+                            {selectedPMSkills.length > 0 &&
+                            <>
+                            <div className={styles.resume__section_title}>
+                                <SquareBox fill={colorScheme.hex1} />&nbsp;&nbsp;Programming Skills
+                            </div>
+                            <div style={{ width: '100%' }}>
+                                <ul className={styles.ul_style}>
+                                    {selectedPMSkills.map((pm, inx) => (
+                                        <li id={inx}>{pm.name}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                            </>
+                            }
+                            {selectedDBSkills.length > 0 &&
+                            <>
+                            <div className={styles.resume__section_title}>
+                                <SquareBox fill={colorScheme.hex1} />&nbsp;&nbsp;Database Skills
+                            </div>
+                            <div style={{ width: '100%' }}>
+                                <ul className={styles.ul_style}>
+                                    {selectedDBSkills.map((db, inx) => (
+                                        <li id={inx}>{db.name}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                            </>
+                            }
+                            </div>
+                        </div>
+
+                    </div>
+
                 </div>
 
-            </div>
+            </div>{/*end*/}
+
         </div>
     )
 }
