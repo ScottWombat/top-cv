@@ -93,7 +93,7 @@ const Template43 = ({ colorScheme }) => {
                 </T.ULWrapper>     
                 </>
                 }
-                
+                <div className="break_before">
                 <T.RowLeftHeader borderColor={colorScheme.hex4}>
                     <T.SquareIcon fontColor={colorScheme.hex1} /><T.Header fontColor={colorScheme.hex1}>Work Experience</T.Header>
                 </T.RowLeftHeader>
@@ -118,6 +118,7 @@ const Template43 = ({ colorScheme }) => {
                  ))}
                  </T.UL>
                 </T.ULWrapper>
+                </div>
             </T.Left>
             <T.Right>
                 <A.Empty height={'45px'} />
