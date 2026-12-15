@@ -1,6 +1,7 @@
 
 import * as T from './template2.styled';
 import './main.css';
+import '~/app.css'
 import { useAppSelector } from '~/store/hooks';
 import { upperCase,capitalize } from '~/utils/app-utils';
 import { selectedDbSkills, selectedPersonSkills,selectedProgramSkills,selectedTechnicSkills } from '~/store/cv-reducer';
@@ -29,8 +30,8 @@ const Template2 = ({ colorScheme }) => {
         <T.Container>
             <T.BGLayer>
                 <T.Overlay0 />
-                <T.Overlay1 hex1={colorScheme.hex1} />
-                <T.Overlay2 hex2={colorScheme.hex2} />
+                <T.Overlay1 hex1={colorScheme.hex4} />
+                <T.Overlay2 hex2={colorScheme.hex5} />
                 <T.Overlay3>
                     <T.Header>
                         <T.NameWrapper >
@@ -59,11 +60,9 @@ const Template2 = ({ colorScheme }) => {
                     <T.LeftHeaderRow>{cv.personInfo.email}</T.LeftHeaderRow>
                     <T.LeftHeader style={{fontWeight:'bold'}}>Mobile:</T.LeftHeader>
                     <T.LeftHeaderRow>{cv.personInfo.mobile}</T.LeftHeaderRow>
-                    
-                    <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
-                     <T.LeftHeaderName>Languages</T.LeftHeaderName>
+             
+                    <T.LeftHeaderName>Languages</T.LeftHeaderName>
                     <T.Skills>
-                       
                         {cv.lang.map((lang, ref) => (
                             <>
                             {lang.checked &&
@@ -73,9 +72,7 @@ const Template2 = ({ colorScheme }) => {
                             </>
                         ))}
                         
-    
                     </T.Skills>
-                    <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
                     <T.LeftHeaderName>Education</T.LeftHeaderName>
                 
                     <ul style={{marginLeft:'-20px'}}>
@@ -136,6 +133,7 @@ const Template2 = ({ colorScheme }) => {
                    
                     <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
                     <T.LeftEmptyRow>&nbsp;</T.LeftEmptyRow>
+                   
                     <T.ContentRightHeader>
                         <T.HeaderTitle><T.Dot hex1={colorScheme.hex1}></T.Dot><T.RightHeaderName>Personal Skills</T.RightHeaderName></T.HeaderTitle>
                     </T.ContentRightHeader>
@@ -166,7 +164,6 @@ const Template2 = ({ colorScheme }) => {
                         </div>
                     }
                         
-                
                     {selectedPMSkills.length > 0 &&
                         <div>
                             <T.ContentRightHeader>
@@ -182,8 +179,7 @@ const Template2 = ({ colorScheme }) => {
                             </T.SkillGroup>
                         </div>
                     }
-                        
-                    
+                  
                     {selectedDBSkills.length > 0 &&
                         <div>
                             <T.ContentRightHeader>
@@ -199,41 +195,42 @@ const Template2 = ({ colorScheme }) => {
                             </T.SkillGroup>
                         </div>
                     }
-                    
+                   
+                  
+                    <div className="break_before_modern_t2">
                     <T.ContentRightHeader>
                         <T.HeaderTitle><T.Dot  hex1={colorScheme.hex1}></T.Dot><T.RightHeaderName>Work Experience</T.RightHeaderName></T.HeaderTitle>
                     </T.ContentRightHeader>
                    
-                    
                     {cv.experiences.map((exp, index) => (
                        <>
                         <T.ExperienceCompany>{exp.position}</T.ExperienceCompany>
                         <T.ExperiencTitleWrapper>
                        
-                        <div style={{ width: '50%',fontWeight:'bold' }}>{exp.company}</div>
-                        <div style={{ width: '50%', fontWeight:'bold',textAlign: 'right' }}>{exp.startYear}-{exp.endYear}</div>
+                        <div style={{ width: '100%',fontWeight:'bold' }}>{exp.company}</div>
+                        <div style={{ width: '100%', fontWeight:'bold',textAlign: 'right' }}>{exp.startYear}-{exp.endYear}</div>
                          </T.ExperiencTitleWrapper>
                          <T.Experience>
                         
                          {exp.duty.map((d,inx) =>(
                             <>
-                             <span style={{ display: 'inline-flex', gap: '10px' }}>
+                             <span style={{ display: 'inline-flex', gap: '10px' ,width:'100%'}}>
                                         <T.Bullet hex1={colorScheme.hex1}/>
-                                        <T.SkillContent>{d}</T.SkillContent>
+                                        <T.SkillContent1>{d}</T.SkillContent1>
                                     
                               </span>
                               <br/>
-                              </>
+                            </>
                               
                          ))}    
                          </T.Experience>    
+                         <br/>
                        </>
                    
                     ))}
+                   </div>
                     
-                
                 </T.ContentRight>
-                
             </T.ContentLayer>
         </T.Container>
     )

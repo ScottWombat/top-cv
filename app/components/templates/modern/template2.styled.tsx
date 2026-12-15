@@ -13,7 +13,7 @@ export const Container = styled.div`
     display: grid;
     grid-template-columns: 1fr ;
     width: 810px;
-    height: 1143px;
+    height: 2290px;
     //background-color: blue;
     box-shadow: rgba(17, 17, 26, 0.1) 0px 4px 16px, rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px;
     border-top: 1px solid #ccc;
@@ -180,12 +180,13 @@ export const ContentRightHeader = styled.div`
     border-bottom: 1px solid rgba(0,0,0,0.1);
     height:25px;
     
+    
 `
 export const ContentRight = styled.div`
     //flex:1;
     width:80%;
     margin-left:25px;
-    margin-right:25px;
+    margin-right:70px;
     //border-bottom: 1px solid #000;
     display: block;
     //grid-template-columns: 1fr;
@@ -263,6 +264,7 @@ export const Address = styled.div`
 
 export const Content = styled.div`
   color: #000;
+  
 `
 
 export const Dot = styled.div<Props>`
@@ -345,7 +347,7 @@ margin-right:0px;
 width: 5px;
 height: 5px;
 color:#000;
-background-color: ${(props:Props) => props.hex1};;
+background-color: ${(props:Props) => props.hex1};
 border-radius: 50%;
 padding:0px;
 }
@@ -370,7 +372,8 @@ padding:0px;
 
 `
 
-export const LeftHeaderName = styled.h3`
+export const LeftHeaderName = styled.div`
+    margin-top:15px;
     text-decoration: underline;
     text-underline-offset: 5px;
     font-weight: 400;
@@ -451,11 +454,18 @@ export const Skills = styled.ul`
   }
 `
 export const SkillContent = styled.div`
-    width:130px;
+    width:100%;
     height:30px;
     margin-right:10px;
-    
+    justify-content:center;
 `
+export const SkillContent1 = styled.div`
+    width:100%;
+    display:flex;
+    margin-right:10px;
+    justify-content:center;
+`
+
 
 export const SkillName = styled.div`
     margin-left:10px;
