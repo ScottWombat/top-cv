@@ -1,21 +1,24 @@
 import {useState} from 'react';
-import { capitalize, upperCase } from '@components/utils/app-utils';
-import {useAppSelector } from '@store/hooks';
+import { capitalize, upperCase } from '~//utils/app-utils';
+import {  selectedLanguages, selectedDbSkills, selectedPersonSkills,selectedProgramSkills,selectedTechnicSkills } from '~/store/cv-reducer';
+import {useAppSelector } from '~/store/hooks';
 import styles from './template4.module.css';
-import * as A from '@components/templates1/app.styled';
+import * as A from './app.styled';
 //import * as M from '@components/templates/master-styled';
 import * as T from './template4.styled';
 
 const Template4 = ({colorScheme,id}) => {
-    console.log("dddd")
-    console.log(id)
-    const a = { a: 1}
-    const b = {a:1,b: 2,c:3};
+   
     const cv = useAppSelector((state: any) => state.cv);
+    const selectedPSSkills = useAppSelector(selectedPersonSkills)
+    const selectedTCSkills = useAppSelector(selectedTechnicSkills);
+    const selectedPMSkills = useAppSelector(selectedProgramSkills);
+    const selectedDBSkills = useAppSelector(selectedDbSkills);
+    const selectedLang  = useAppSelector(selectedLanguages)
     const firstName = capitalize(cv.personInfo.firstName)
     const lastName = upperCase(cv.personInfo.lastName)
     return(
-    <A.TemplateContainer>
+    <T.TemplateContainer>
         <T.LeftSection>
 
            {id === "11" && <T.LeftAngle fontColor={colorScheme.hex1} bgColor={colorScheme.hex4}/>}
@@ -61,8 +64,8 @@ const Template4 = ({colorScheme,id}) => {
             </T.HeaderWrapper>
              <T.ContactWrapper>
             <A.StyledList ulStyle={'square'}>
-                {cv.languages.map((lang, ref) => (
-                <A.YAxisStyledItem>{lang}</A.YAxisStyledItem>
+                {selectedLang.map((lang, ref) => (
+                <A.YAxisStyledItem>{lang.name}</A.YAxisStyledItem>
                 ))}
             </A.StyledList>
             </T.ContactWrapper>
@@ -117,57 +120,58 @@ const Template4 = ({colorScheme,id}) => {
                  <T.TopicName fontColor={colorScheme.hex1}>Personal Skills</T.TopicName>
             </T.HeaderWrapper>
             <T.ContactWrapper2>
-                   {cv.personalSkills.map((skill, index) => 
+                   {selectedPSSkills.map((skill, index) => 
                         <A.RowWrapper>
-                        <A.DivBullet/><A.RowContent width='210px'>{skill}</A.RowContent>
+                        <A.DivBullet/><A.RowContent width='210px'>{skill.name}</A.RowContent>
                        </A.RowWrapper>
                    )}
             </T.ContactWrapper2>
-            {cv.technicalSkills.length > 0 &&
+            {selectedTCSkills.length > 0 &&
             <>
             <T.HeaderWrapper marginRight={'55px'}>
                 <A.StyledIcon className={'fa-solid fa-circle-notch'} fontColor={colorScheme.hex1}/>&nbsp;
                  <T.TopicName fontColor={colorScheme.hex1}>Technical Skills</T.TopicName>
             </T.HeaderWrapper>
             <T.ContactWrapper2>
-                   {cv.technicalSkills.map((tec, index) => 
+                   {selectedTCSkills.map((tec, index) => 
                         <A.RowWrapper>
-                        <A.DivBullet/><A.RowContent width='210px'>{tec}</A.RowContent>
+                        <A.DivBullet/><A.RowContent width='210px'>{tec.name}</A.RowContent>
                        </A.RowWrapper>
                    )}
             </T.ContactWrapper2>
             </>
             }
-            {cv.programmingSkills.length > 0 &&
+            {selectedPMSkills.length > 0 &&
             <>
             <T.HeaderWrapper marginRight={'55px'}>
                 <A.StyledIcon className={'fa-solid fa-circle-notch'} fontColor={colorScheme.hex1}/>&nbsp;
                  <T.TopicName fontColor={colorScheme.hex1}>Programming Skills</T.TopicName>
             </T.HeaderWrapper>
             <T.ContactWrapper2>
-                   {cv.programmingSkills.map((pro, index) => 
+                   {selectedPMSkills.map((pro, index) => 
                         <A.RowWrapper>
-                        <A.DivBullet/><A.RowContent width='210px'>{pro}</A.RowContent>
+                        <A.DivBullet/><A.RowContent width='210px'>{pro.name}</A.RowContent>
                        </A.RowWrapper>
                    )}
             </T.ContactWrapper2>
             </>
             }
-            {cv.databaseSkills.length > 0 &&
+            {selectedDBSkills.length > 0 &&
             <>
             <T.HeaderWrapper marginRight={'55px'}>
                 <A.StyledIcon className={'fa-solid fa-circle-notch'} fontColor={colorScheme.hex1}/>&nbsp;
                  <T.TopicName fontColor={colorScheme.hex1}>Database Skills</T.TopicName>
             </T.HeaderWrapper>
             <T.ContactWrapper2>
-                   {cv.databaseSkills.map((db, index) => 
+                   {selectedDBSkills.map((db, index) => 
                         <A.RowWrapper>
-                        <A.DivBullet/><A.RowContent width='210px'>{db}</A.RowContent>
+                        <A.DivBullet/><A.RowContent width='210px'>{db.name}</A.RowContent>
                        </A.RowWrapper>
                    )}
             </T.ContactWrapper2>
             </>
             }
+            <div className="break_before">
             <T.HeaderWrapper marginRight={'55px'}>
                 <A.StyledIcon className={'fa-solid fa-circle-notch'} fontColor={colorScheme.hex1}/>&nbsp;
                  <T.TopicName fontColor={colorScheme.hex1}>Work Experience</T.TopicName>
@@ -193,8 +197,9 @@ const Template4 = ({colorScheme,id}) => {
                     </>
                   )}
              </T.ContactWrapper2>
+             </div>
         </T.RightSection>
-    </A.TemplateContainer>
+    </T.TemplateContainer>
     )
 }
 

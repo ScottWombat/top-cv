@@ -24,7 +24,17 @@ const p = "#ED008C";
 const v = "#5C2E91";
 const lv = "#AC54A0";
 
-
+export const TemplateContainer = styled.div<Props>`
+  position:relative;
+  margin: 0px;
+  padding:0px;
+  width: 810px;
+  height: 2290px;
+  background-color: #fff;
+  display: flex;
+  box-shadow:rgba(17, 17, 26, 0.1) 0px 4px 16px, rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px;
+  font-family: ${(m:MainProps) => m.fontFamily || 'Raleway'};
+`;
 export const LeftSection = styled.div<Props>`
     height: 100%;
     background-color: #f7f7f7;
