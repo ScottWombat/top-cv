@@ -1,21 +1,20 @@
 
 import * as T from './template3.styed';
 
-import { useAppSelector } from '@store/hooks';
-import { capitalize, upperCase } from '@components/utils/app-utils';
-import TextureHeaderWrapper from '@components/texture-header';
-/*
-Pink: {bgColor:#e1d1d7,fontColor:#dea0b7,borderColor:}
+import { useAppSelector } from '~/store/hooks';
+import { capitalize, upperCase } from '~/utils/app-utils';
+import { selectedDbSkills, selectedPersonSkills,selectedProgramSkills,selectedTechnicSkills } from '~/store/cv-reducer';
+import { OpenQuote,CloseQuote } from '~/components/svg/quotes';
 
-                       <>
-                       <i className="fa-solid fa-single-quote-left" style={{color:colorScheme.hex5}}></i>&nbsp;<div style={{color:colorScheme.hex5}}>{car}</div>&nbsp;<i className="fa-solid fa-single-quote-right" style={{color:colorScheme.hex5}}></i><br/>
-                       </>
-                      
-*/
+//import TextureHeaderWrapper from '~/components/texture-header';
+
 const Template3 = ({ colorScheme,id }) =>{
-    console.log('di')
-    console.log(id)
+   
     const cv = useAppSelector((state: any) => state.cv);
+    const selectedPSSkills = useAppSelector(selectedPersonSkills)
+    const selectedTCSkills = useAppSelector(selectedTechnicSkills);
+    const selectedPMSkills = useAppSelector(selectedProgramSkills);
+    const selectedDBSkills = useAppSelector(selectedDbSkills);
     const firstName = capitalize(cv.personInfo.firstName)
     const lastName = upperCase(cv.personInfo.lastName)
     const fullName = firstName + " " + lastName;
@@ -24,49 +23,42 @@ const Template3 = ({ colorScheme,id }) =>{
             <T.MainHeader >
                 {id === "8" &&
                  <>
-                 <T.Header1_1 bgColor={colorScheme.hex4}>
-                    
+                 <T.Header1_1 bgColor={colorScheme.hex5}>
+                   
                     {cv.career_objectives.map((car)=>
                        <T.QuoteText>
-                        <i className="fa-solid fa-quote-left"></i>
-                        {car}
-                        <i className="fa-solid fa-quote-right"></i>
+                        <OpenQuote/>&nbsp;&nbsp;{car}&nbsp;&nbsp;<CloseQuote/>
                        </T.QuoteText>
                     )}
-                     </T.Header1_1>
+                       
+                </T.Header1_1>
                 
-                <T.Header2_1 bgColor={colorScheme.hex4}>&nbsp;</T.Header2_1>
+                <T.Header2_1 bgColor={colorScheme.hex5}>&nbsp;</T.Header2_1>
                 </>
                 }
                 {id === "9" &&
                  <>
-                 <T.Header1_2 bgColor={colorScheme.hex4}>
-                    
+                 <T.Header1_2 bgColor={colorScheme.hex5}>
                     {cv.career_objectives.map((car)=>
                        <T.QuoteText>
-                        <i className="fa-solid fa-quote-left"></i>
-                        {car}
-                        <i className="fa-solid fa-quote-right"></i>
+                        <OpenQuote/>&nbsp;&nbsp;{car}&nbsp;&nbsp;<CloseQuote/>
                        </T.QuoteText>
                     )}
                      </T.Header1_2>
-                
-                <T.Header2_2 bgColor={colorScheme.hex4}>&nbsp;</T.Header2_2>
+                <T.Header2_2 bgColor={colorScheme.hex5}>&nbsp;</T.Header2_2>
                 </>
                 }
                 {id === "10" &&
                 <>
-                    <T.Header1_3 bgColor={colorScheme.hex4}>
-                    
+                    <T.Header1_3 bgColor={colorScheme.hex5}>
                     {cv.career_objectives.map((car)=>
                        <T.QuoteText>
-                        <i className="fa-solid fa-quote-left"></i>
-                        {car}
-                        <i className="fa-solid fa-quote-right"></i>
+                        <OpenQuote/>&nbsp;&nbsp;{car}&nbsp;&nbsp;<CloseQuote/>
                        </T.QuoteText>
                     )}
+                    
                      </T.Header1_3>
-                    <T.Header2_3 bgColor={colorScheme.hex4}>&nbsp;</T.Header2_3>
+                    <T.Header2_3 bgColor={colorScheme.hex5}>&nbsp;</T.Header2_3>
                 </>
                 }
                 <T.Header2Wrapper>
@@ -84,8 +76,12 @@ const Template3 = ({ colorScheme,id }) =>{
             <T.Row fontFamily='Philosopher' fontSize='1.5rem'>
                 {cv.personInfo.position}
             </T.Row>
-            <T.RowContentHeader bgColor={colorScheme.hex1}>
-                <T.SquareIcon bgColor={colorScheme.hex1}/>Professional Summary
+            <T.RowContentHeader bgColor={colorScheme.hex5}>
+                <T.SquareIcon bgColor={colorScheme.hex1}>
+                    <T.SquareIconLabel bgColor={colorScheme.hex1}>
+                    Professional Summary
+                    </T.SquareIconLabel>
+                </T.SquareIcon>  
             </T.RowContentHeader>
             <T.RowContent>
                {cv.professional_summary.map((summary) =>
@@ -93,66 +89,92 @@ const Template3 = ({ colorScheme,id }) =>{
                 )}
             </T.RowContent>
             <T.LineBreak/>
-            <T.RowContentHeader bgColor={colorScheme.hex1}>
-                <T.SquareIcon bgColor={colorScheme.hex1}/>Personal Skills
+            <T.RowContentHeader bgColor={colorScheme.hex5}>
+                <T.SquareIcon bgColor={colorScheme.hex1}>
+                    <T.SquareIconLabel bgColor={colorScheme.hex1}>
+                    Personal Skills
+                    </T.SquareIconLabel>
+                </T.SquareIcon>
             </T.RowContentHeader>
             <T.RowContent>
                 <T.ListWrapper>
-                    {cv.personalSkills.map((ps) =>
-                        <T.ListItem><T.Bullet /><T.Item>{ps}</T.Item></T.ListItem>
+                    
+                    {selectedPSSkills.map((ps) =>
+                        <T.ListItem><T.Bullet hex1={colorScheme.hex1}/><T.Item>{ps.name}lll</T.Item></T.ListItem>
                     )}
+                    
                 </T.ListWrapper>
             </T.RowContent>
           
-             {cv.technicalSkills.length > 0 &&
+             {selectedTCSkills.length > 0 &&
             <>
-              <T.LineBreak/>
-            <T.RowContentHeader bgColor={colorScheme.hex1}>
-                <T.SquareIcon bgColor={colorScheme.hex1}/>Technical Skills
+            <T.LineBreak/>
+            <T.RowContentHeader bgColor={colorScheme.hex5}>
+                <T.SquareIcon bgColor={colorScheme.hex1}>
+                    <T.SquareIconLabel bgColor={colorScheme.hex1}>
+                        Technical Skills
+                    </T.SquareIconLabel>
+                </T.SquareIcon>   
             </T.RowContentHeader>
             <T.RowContent>
                  <T.ListWrapper>
-                    {cv.technicalSkills.map((ts) =>
-                        <T.ListItem><T.Bullet /><T.Item>{ts}</T.Item></T.ListItem>
+                    
+                    {selectedTCSkills.map((ts) =>
+                        <T.ListItem><T.Bullet hex1={colorScheme.hex1}/><T.Item>{ts.name}</T.Item></T.ListItem>
                     )}
+                    
                 </T.ListWrapper>
             </T.RowContent>
-           
-            </>}
-             {cv.programmingSkills.length > 0 &&
+            </>
+            }
+            
+            {selectedPMSkills.length > 0 &&
             <>
               <T.LineBreak/>
-            <T.RowContentHeader bgColor={colorScheme.hex1}>
-                <T.SquareIcon bgColor={colorScheme.hex1}/>Programming Skills
+            <T.RowContentHeader bgColor={colorScheme.hex5}>
+                <T.SquareIcon bgColor={colorScheme.hex1}>
+                    <T.SquareIconLabel bgColor={colorScheme.hex1}>Programming Skills</T.SquareIconLabel>
+                    
+                </T.SquareIcon>
             </T.RowContentHeader>
             <T.RowContent>
                  <T.ListWrapper>
-                    {cv.programmingSkills.map((ps) =>
-                        <T.ListItem><T.Bullet /><T.Item>{ps}</T.Item></T.ListItem>
+                    {selectedPMSkills.map((ps) =>
+                        <T.ListItem><T.Bullet hex1={colorScheme.hex1}/><T.Item>{ps.name}</T.Item></T.ListItem>
                     )}
                 </T.ListWrapper>
             </T.RowContent>
            
             </>
             }
-             {cv.databaseSkills.length > 0 &&
+         
+            {selectedDBSkills.length > 0 &&
             <>
              <T.LineBreak/>
-            <T.RowContentHeader bgColor={colorScheme.hex1}>
-                <T.SquareIcon bgColor={colorScheme.hex1}/>Database Skills
+            <T.RowContentHeader bgColor={colorScheme.hex5}>
+                <T.SquareIcon bgColor={colorScheme.hex1}>
+                     <T.SquareIconLabel bgColor={colorScheme.hex1}>
+                    Database Skills
+                     </T.SquareIconLabel>
+                </T.SquareIcon>
             </T.RowContentHeader>
             <T.RowContent>
                 <T.ListWrapper>
-                    {cv.databaseSkills.map((ds) =>
-                        <T.ListItem><T.Bullet /><T.Item>{ds}</T.Item></T.ListItem>
+                    {selectedDBSkills.map((ds) =>
+                        <T.ListItem><T.Bullet hex1={colorScheme.hex1}/><T.Item>{ds.name}</T.Item></T.ListItem>
                     )}
                 </T.ListWrapper>
             </T.RowContent>
             </>
             }
+            
             <T.LineBreak/>
-            <T.RowContentHeader bgColor={colorScheme.hex1}>
-                <T.SquareIcon bgColor={colorScheme.hex1}/>Education
+            <T.RowContentHeader bgColor={colorScheme.hex5}>
+                <T.SquareIcon bgColor={colorScheme.hex1}>
+                <T.SquareIconLabel bgColor={colorScheme.hex1}>
+                    Education
+                </T.SquareIconLabel>
+                </T.SquareIcon>
             </T.RowContentHeader>
             <T.RowContent>
                 {cv.education.map((edu, inx) => 
@@ -164,24 +186,39 @@ const Template3 = ({ colorScheme,id }) =>{
                 <T.EducationWrapper>
                   <div>{edu.institution}</div><div>&nbsp;</div>
                 </T.EducationWrapper>
-                 {inx < cv.education.length &&  <T.LineBreak/>}
+                 {/*{inx < cv.education.length &&  <T.LineBreak/>}*/}
                 </>
                  )}
             </T.RowContent>
             <T.LineBreak/>
-            <T.RowContentHeader bgColor={colorScheme.hex1}>
-                <T.SquareIcon bgColor={colorScheme.hex1}/>Languages
+            <T.RowContentHeader bgColor={colorScheme.hex5}>
+                <T.SquareIcon bgColor={colorScheme.hex1}>
+                    <T.SquareIconLabel bgColor={colorScheme.hex1}>
+                        Languages
+                    </T.SquareIconLabel>
+                </T.SquareIcon>
             </T.RowContentHeader>
             <T.RowContent>
                  <T.ListWrapper>
-                    {cv.languages.map((lg) =>
-                        <T.ListItem><T.Bullet /><T.Item>{lg}</T.Item></T.ListItem>
+                    
+                    {cv.lang.map((lg,index) =>
+                        <>
+                        {lg.checked &&
+                        <T.ListItem><T.Bullet hex1={colorScheme.hex1}/><T.Item>{lg.name}</T.Item></T.ListItem>
+                        }
+                        </>
                     )}
+                    
                 </T.ListWrapper>
             </T.RowContent>
             <T.LineBreak/>
-            <T.RowContentHeader bgColor={colorScheme.hex1}>
-                <T.SquareIcon bgColor={colorScheme.hex1}/>Work Experience
+            <div className="break_before">
+            <T.RowContentHeader bgColor={colorScheme.hex5}>
+                <T.SquareIcon bgColor={colorScheme.hex1}>
+                <T.SquareIconLabel bgColor={colorScheme.hex1}>
+                    Work Experience
+                </T.SquareIconLabel>
+                </T.SquareIcon>
             </T.RowContentHeader>
             <T.RowContent>
                 {cv.experiences.map((exp, inde) => 
@@ -192,21 +229,33 @@ const Template3 = ({ colorScheme,id }) =>{
                </T.WorkRowHeader>
                <T.WorkRowHeader>
                     <T.WorkLeft>{exp.company}</T.WorkLeft>
-                    <T.WorkRight>New York USA</T.WorkRight>
+                    <T.WorkRight>{exp.location}</T.WorkRight>
                 </T.WorkRowHeader>
+                <ul>
+                     {exp.duty.map((du, inx) =>
+                        <li>{du}</li>
+                     )}
+                </ul>
+                {/*}
                 {exp.duty.map((du, inx) =>
                     <T.WorkRowContent>
                         <T.WorkDetail><T.Bullet1 fontColor="#474747" />&nbsp;&nbsp;{du}</T.WorkDetail>
                     </T.WorkRowContent>
                 )}
+                */}
                </>
                 )}
             </T.RowContent>
+            </div>
             <T.LineBreak/>
             {!cv.referees_skip &&
             <>
-            <T.RowContentHeader bgColor={colorScheme.hex1}>
-                <T.SquareIcon bgColor={colorScheme.hex1}/>References
+            <T.RowContentHeader bgColor={colorScheme.hex5}>
+                <T.SquareIcon bgColor={colorScheme.hex1}>
+                     <T.SquareIconLabel bgColor={colorScheme.hex1}>
+                    References
+                     </T.SquareIconLabel>
+                </T.SquareIcon>
             </T.RowContentHeader>
             <T.RowContent>
                 <T.ReferenceContainer>
