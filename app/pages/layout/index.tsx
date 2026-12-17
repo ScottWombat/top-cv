@@ -10,7 +10,7 @@ const Layout = () => {
     <Wrapper>
         <Header />
         <Outlet />
-        <Footer />
+        {/*<Footer />*/}
     </Wrapper>
   );
 };
