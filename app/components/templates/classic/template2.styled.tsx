@@ -1,5 +1,9 @@
 import styled, { keyframes } from 'styled-components';
-import MainProps  from '../styled-props'
+import MainProps from '../styled-props'
+interface CT2Props{
+  width?:string;
+  color?:string;
+}
 export const LeftContainer = styled.div<MainProps>`
    background-color:#ccc;
 `;
@@ -10,7 +14,7 @@ export const LeftCornerBG = styled.div<MainProps>`
   position:absolute;
   top:0;
   left:0;
-  width:${(m:MainProps) => m.leftWidth};
+  width:${(m: MainProps) => m.leftWidth};
   height:200px;
   background-color:blue;
   clip-path: polygon(0 0, 100% 0%, 100% 59%, 54% 100%, 0 62%);
@@ -49,13 +53,19 @@ export const LeftContentTitle = styled.div<MainProps>`
 `;
 
 export const HeaderWrapper = styled.div<MainProps>`
-  position:absolute;
+  //position:absolute;
   top: 0;
   left: 0;
-  height: 240px;
-  width: 810px;
-  background-color:${(m: MainProps) => m.headerBGColor};
- opacity:0.3;
+  //height: 240px;
+  width: 100%;
+  //background-color:${(m: MainProps) => m.headerBGColor};
+  opacity:0.3;
+  
+  @media print{
+    display:block;
+
+  }
+  
 `
 export const Test = styled.div<MainProps>`
   position: absolute;
@@ -77,22 +87,41 @@ export const Test = styled.div<MainProps>`
     
 `;
 export const Image = styled.img<MainProps>`
+    width:100%;
+  
+    width:810px
+    height:240px;
+    @media print{
+      width:100%;
+    }
+  }
+     
+`;
+export const Image1 = styled.img<MainProps>`
   opacity:1;
+
   @media print {
       border:0 none !important;
       box-shadow: none !important;
       background-color: rgba(${(m: MainProps) => m.r}, ${(m: MainProps) => m.g}, ${(m: MainProps) => m.b},1);
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
-  
-
+      padding:0;
+      margin:0;
+      
   }
 `
+export const HeaderBGContainer1 = styled.div<MainProps>`
+    @media print{
+    width:850px;
+    background-color:#ccc;
+    }
+`;
+
 export const HeaderBGContainer = styled.div<MainProps>`
-  position: absolute;
-  bottom:0;
-  left: 0;
-  background-color: #fff;
+  //*position: relative;*/
+ 
+  background-color: #fccc
   height: 140px;
   width: 810px;
   outline: none;
@@ -100,6 +129,7 @@ export const HeaderBGContainer = styled.div<MainProps>`
   padding:0;
   margin:0;
   margin-top:-25px;
+  overflow:hidden;
   
 `;
 /*
@@ -138,10 +168,14 @@ export const ContentContainer = styled.div`
   top: 0;
   left: 0;
   margin-top:50px;
-  width:95%;
-  padding-left:25px;
-  padding-right:30px;
+  width:100%;
+  //padding-left:25px;
+  //padding-right:30px;
+ 
   left: 50%; transform: translateX(-50%);
+  @media print{
+    width:100%;
+  }
  
 `;
 export const PersonInfo = styled.div`
@@ -170,15 +204,17 @@ export const AddressBar = styled.div<MainProps>`
   color:${(m: MainProps) => m.fontColor};
   letter-spacing:2px;
   border:0;
-  backgroun-color:red;
+  
 `;
 
 export const Address = styled.div<MainProps>`
  color: ${(m: MainProps) => m.fontColor};
+
 `;
 
 export const Email = styled.div<MainProps>`
 color: ${(m: MainProps) => m.fontColor};
+margin-top:-5px;
 `;
 
 
@@ -191,13 +227,30 @@ export const ContentFirstRow = styled.div`
 
 export const ContentRow = styled.div<MainProps>`
   text-align: justify;
-  margin-top:${(m:MainProps)=>m.margintop || '0'};
+  margin-top:${(m: MainProps) => m.margintop || '0'};
+  width:88%;
+  margin-left:50px;
+  @media print{
+  width:100%;
+  }
+`;
+export const ContentRow1 = styled.div<MainProps>`
+  text-align: justify;
+  margin-top:${(m: MainProps) => m.margintop || '0'};
+  width:88%;
+  padding-left:50px;
+  padding-right:50px;
+  @media print{
+    width:88%;
+    margin-right:50px;
+  }
 `;
 export const Subject = styled.div<MainProps>`
  width:100%;
  border-bottom: 0.1em solid rgba(225, 225, 225, 0.5);
  display:inline-flex;
  height:2.5rem;
+ 
 `
 export const SubjectName = styled.div<MainProps>`
   margin-left:5px;
@@ -248,6 +301,7 @@ export const TopicTitle = styled.div<MainProps>`
  font-weight:bold;
  color:${(m: MainProps) => m.fontColor};
 `;
+/*
 export const Bullet = styled.div<MainProps>`
   width: 5px;
   height: 5px;
@@ -257,6 +311,7 @@ export const Bullet = styled.div<MainProps>`
   margin-top:5px;
   opacity:0.5;
 `
+*/
 
 export const TopicContent = styled.div`
   margin-left:0px;
@@ -305,6 +360,7 @@ export const ExperienceWrapper = styled.div`
    width:100%;
    display:grid;
    grid-template-rows: auto auto auto;
+ 
 `;
 
 export const ExperienceRow1 = styled.div`
@@ -374,4 +430,81 @@ export const Circle = styled.div<MainProps>`
  
    background-color: #fff;
    border: 3px solid ${(m: MainProps) => m.fontColor};
+`;
+
+export const SquareBoxAlign = styled.div`
+  margin-top: 15px;
+`;
+
+export const SkillGroup = styled.div`
+   display: grid;
+   grid-template-columns: 250px 250px 250px;
+   width:100%;
+   font-size:0.8rem;
+   margin-top:10px;
+   position:relative;
+ `;
+
+export const SkillContent = styled.div<CT2Props>`
+    width:${(p:CT2Props)=> p.width || '150px'};
+    height:30px;
+    margin-right:10px;
+    font-size:1.2em;
+`;
+
+export const Bullet = styled.div<CT2Props>`
+
+&:before {
+content: '';
+position: absolute;
+//left: 100px;
+margin-top:7px;
+margin-right:0px;
+width: 5px;
+height: 5px;
+color:#000;
+background-color: ${(p:CT2Props)=> p.color || '#fc9241'};
+border-radius: 50%;
+padding:0px;
+}
+
+`;
+export const Company = styled.div`
+   width: 50%;
+   font-weight: bold;
+   text-decoration:underline;
+`;
+export const StartEndYear = styled.div`
+  width: 50%;
+  font-weight: bold;
+  display:flex;
+  justify-content:right;
+`;
+
+export const ExperienceCompany = styled.div`
+  width: 100%;
+   margin-top:0px;
+   display: inline-flex;
+   font-weight:bold;
+`;
+
+export const ExperiencTitleWrapper = styled.div`
+   width: 100%;
+   margin-top:5px;
+   display: inline-flex;
+   @media (max-width: 768px) {
+        font-size: 0.8rem;
+        font-weight: 200;
+        letter-spacing: 0px;
+        margin-top:5px;
+    }
+`;
+export const Experience = styled.div`
+   margin-left: 20px;
+   @media (max-width: 768px) {
+        font-size: 0.8rem;
+        font-weight: 200;
+        letter-spacing: 0px;
+        margin-top:5px;
+    }
 `;
