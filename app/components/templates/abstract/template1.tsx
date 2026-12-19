@@ -1,21 +1,23 @@
-import { TemplateContainer, BackgroundLayer, ContentLayer, Empty } from '~/components/templates/app.styled';
+//import { TemplateContainer, BackgroundLayer, ContentLayer, Empty } from '~/components/templates/app.styled';
 import * as T from './abstract.styled';
 import { Paragraph1,Paragraph, ExperiencTitleWrapper, ExperienceCompany, Experience, Row, Content, Header } from '../modern/template9.styled';
 import { useState, useEffect } from 'react';
 import { SkillGroup, Bullet, SkillContent } from '../modern/template9.styled';
 import { useAppSelector } from '~/store/hooks';
-import { selectedDbSkills, selectedPersonSkills,selectedProgramSkills,selectedTechnicSkills } from '~/store/cv-reducer';
+import { selectedLanguages,selectedDbSkills, selectedPersonSkills,selectedProgramSkills,selectedTechnicSkills } from '~/store/cv-reducer';
+//import { colorSchemeSlice } from '~/store/color-scheme-reducer';
+import * as M from './template1.styled';
+import { OpenQuote,CloseQuote} from '~/components/svg/quotes'
 
 const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
     const cv = useAppSelector((state: any) => state.cv);
+    
     const selectedPSSkills = useAppSelector(selectedPersonSkills)
     const selectedTCSkills = useAppSelector(selectedTechnicSkills);
     const selectedPMSkills = useAppSelector(selectedProgramSkills);
     const selectedDBSkills = useAppSelector(selectedDbSkills);
+    const selectedLang = useAppSelector(selectedLanguages);
     
-    for (const i of selectedPSSkills){
-        console.log(i.name)
-    }
     const [image, setImage] = useState(null);
     
     useEffect(() => {
@@ -23,28 +25,28 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
         setImage(temp)
     }, [])
     return (
-        <TemplateContainer>
-            <BackgroundLayer textAlign={imageStyle}>
+        <M.Main>
+            <M.BackgroundLayer textAlign={imageStyle}>
                 <img src={image} />
-            </BackgroundLayer>
-            <ContentLayer>
-                <T.Name fontcolor={colorScheme.hex1}>{cv.personInfo.firstName === null ? '[Your first name]':cv.personInfo.firstName}</T.Name>
-                <T.LastName>{cv.personInfo.lastName === null ? '[Your last name]' : cv.personInfo.lastName}</T.LastName>
-                <T.Position>{cv.personInfo.position === null ? '[Your position]':cv.personInfo.position}</T.Position>
-                <T.Address>
-                    <T.Tag imagestyle={imageStyle}>email:&nbsp;{cv.personInfo.email}</T.Tag><T.Tag imagestyle={imageStyle}>mobile:&nbsp;{cv.personInfo.mobile}</T.Tag><T.Tag imagestyle={imageStyle}>location:&nbsp;{cv.personInfo.address}</T.Tag>
-                </T.Address>
-                <T.Objectives>
+            </M.BackgroundLayer>
+            <M.ContentLayer>
+                <M.Name fontColor={colorScheme.hex1}>{cv.personInfo.firstName === null ? '[Your first name]':cv.personInfo.firstName}</M.Name>
+                <M.LastName>{cv.personInfo.lastName === null ? '[Your last name]' : cv.personInfo.lastName}</M.LastName>
+                <M.Position>{cv.personInfo.position === null ? '[Your position]':cv.personInfo.position}</M.Position>
+                <M.Address>
+                    <M.Tag imageStyle={imageStyle}>email:&nbsp;{cv.personInfo.email}</M.Tag><M.Tag imageStyle={imageStyle}>mobile:&nbsp;{cv.personInfo.mobile}</M.Tag><M.Tag imageStyle={imageStyle}>location:&nbsp;{cv.personInfo.address}</M.Tag>
+                </M.Address>
+                <M.Objectives>
                     {cv.career_objectives.map((objective, index) => (
                         <>
-                            <Paragraph1>
-                                <i className="fa-solid fa-quote-left"></i>{objective}<i className="fa-solid fa-quote-right"></i>
-                            </Paragraph1>
-                            <Empty height='5px' />
+                            <M.Paragraph1>
+                                <OpenQuote/><i>{objective}</i><CloseQuote/>
+                            </M.Paragraph1>
+                            <M.Empty height='5px' />
                         </>
                     ))}
-                </T.Objectives>
-                <Empty height="10px" />
+                </M.Objectives>
+                <M.Empty height="15px" />
                 <Row>
                     <Header fontFamily='Neuropol' color={colorScheme.hex1} fontSize='0.8em'>
                         <T.SquareWrapper>
@@ -64,7 +66,7 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                         ))}
                     </Content>
                 </Row>
-                <Empty height="10px" />
+                <M.Empty height="15px" />
                 <Row>
                     <Header fontFamily='Neuropol' color={colorScheme.hex1} fontSize='0.8em'>
                         <T.SquareWrapper>
@@ -81,10 +83,10 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                     <Content>
                         <SkillGroup>
                             { selectedPSSkills.map((ps,index)=>(
-                                  <div style={{ display: 'inline-flex', gap: '15px' }}>
-                                    <Bullet />
+                                <M.InlineFlex>
+                                    <M.Bullet bgColor={'#000'}/>
                                     <SkillContent>{ps.name}</SkillContent>
-                                </div>
+                                </M.InlineFlex>
                             ))}
                             
                         </SkillGroup>
@@ -108,10 +110,10 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                     <Content>
                         <SkillGroup>
                             {selectedTCSkills.map((ts, index) => (
-                                <div style={{ display: 'inline-flex', gap: '15px' }}>
-                                    <Bullet />
+                                <M.InlineFlex>
+                                    <M.Bullet bgColor={'#000'}/>
                                     <SkillContent>{ts.name}</SkillContent>
-                                </div>
+                                </M.InlineFlex>
                             ))}
                         </SkillGroup>
                     </Content>
@@ -136,10 +138,10 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                     <Content>
                         <SkillGroup>
                             {selectedPMSkills.map((pm, index) => (
-                                <div style={{ display: 'inline-flex', gap: '10px' }}>
-                                    <Bullet />
+                                <M.InlineFlex>
+                                    <M.Bullet bgColor={'#000'}/>
                                     <SkillContent>{pm.name}</SkillContent>
-                                </div>
+                                </M.InlineFlex>
                             ))}
                         </SkillGroup>
                     </Content>
@@ -164,10 +166,10 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                     <Content>
                         <SkillGroup>
                             {selectedDBSkills.map((db, index) => (
-                                <div style={{ display: 'inline-flex', gap: '10px' }}>
-                                    <Bullet />
+                                <M.InlineFlex>
+                                    <M.Bullet bgColor={'#000'}/>
                                     <SkillContent>{db.name}</SkillContent>
-                                </div>
+                                </M.InlineFlex>
                             ))}
                         </SkillGroup>
                     </Content>
@@ -191,15 +193,15 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
 
                         <SkillGroup>
                             {cv.education.map((edu, index) => (
-                                <div style={{ display: 'inline-flex', gap: '10px' }}>
-                                    <Bullet />
+                                <M.InlineFlex>
+                                    <M.Bullet bgColor={'#000'}/>
                                     <SkillContent width={'320px'}>{edu.qualification}<br />{edu.major}<br />{edu.startYear}-{edu.endYear}</SkillContent>
-                                </div>
+                                </M.InlineFlex>
                             ))}
                         </SkillGroup>
                     </Content>
                 </Row>
-               {cv.education.length > 0 && <Empty height='25px'/>}
+               {cv.education.length > 0 && <M.Empty height='25px'/>}
                 <Row>
                     <Header fontFamily='Neuropol' color={colorScheme.hex1} fontSize='0.8em'>
                         <T.SquareWrapper>
@@ -214,19 +216,20 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                 <Row>
                     <Content>
                         <SkillGroup>
-                            {cv.lang.map((lang, index) => (
+                            {selectedLang.map((lang, index) => (
                                 <>
                                 {lang.checked &&
-                                <div style={{ display: 'inline-flex', gap: '10px' }}>
-                                    <Bullet />
+                                <M.InlineFlex>
+                                    <M.Bullet bgColor={'#000'}/>
                                     <SkillContent>{lang.name}</SkillContent>
-                                </div>
+                                </M.InlineFlex>
                                 }
                                 </>
                             ))}
                         </SkillGroup>
                     </Content>
                 </Row>
+                 <div className="break_before">
                 <Row>
                     <Header fontFamily='Neuropol' color={colorScheme.hex1} fontSize='0.8em'>
                         <T.SquareWrapper>
@@ -238,7 +241,8 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                         </T.SquareWrapper>&nbsp;Work Experience
                     </Header>
                 </Row>
-                <Empty height='10px'/>
+                <M.Empty height='10px'/>
+               
                 <Row>
                     <Content>
                         {cv.experiences.map((exp, index) => (
@@ -264,9 +268,10 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                                                                     ))}
                     </Content>
                 </Row>
+                </div>
                 {!cv.referees_skip &&
                     <>
-                        <Empty height='10px'/>
+                        <M.Empty height='10px'/>
                         <Row>
                             <Header fontFamily='Neuropol' color={colorScheme.hex1} fontSize='0.8em'>
                                 <T.SquareWrapper>
@@ -282,18 +287,20 @@ const Template1 = ({ colorScheme, bgImage, id, imageStyle}) => {
                             <Content>
                                 <SkillGroup>
                                     {cv.referees.map((ref, index) => (
-                                        <div style={{ display: 'inline-flex', gap: '10px' }}>
-                                            <Bullet />
+                                        <M.InlineFlex>
+                                             <M.Bullet bgColor={'#000'}/>
                                             <SkillContent>{ref.name}<br />{ref.email}<br />{ref.mobile}</SkillContent>
-                                        </div>
+                                        </M.InlineFlex>
                                     ))}
                                 </SkillGroup>
                             </Content>
                         </Row>
                     </>
+                   
                 }
-            </ContentLayer>
-        </TemplateContainer>
+                
+            </M.ContentLayer>
+        </M.Main>
     )
 }
 
